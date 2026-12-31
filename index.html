@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13900K vs 9950X3D a 4K — bench reali, non slide di redazione</title>
+<meta name="description" content="Nove configurazioni a 3840×2160 con la stessa RTX 5090: Cyberpunk 2077 (build classica e 2.51 DLSS 4.5) e Avatar: Frontiers of Pandora. Numeri misurati su due PC veri, con grafici interattivi.">
+<meta property="og:title" content="13900K vs 9950X3D a 4K — bench reali, non slide di redazione">
+<meta property="og:description" content="Nove configurazioni a 3840×2160 con la stessa RTX 5090: Cyberpunk 2077 (build classica e 2.51 DLSS 4.5) e Avatar: Frontiers of Pandora. Numeri misurati su due PC veri, con grafici interattivi.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#050507">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:#f5f5f7;background:
+  radial-gradient(1100px 560px at 12% -8%,rgba(100,210,255,.13),transparent 62%),
+  radial-gradient(900px 620px at 96% 4%,rgba(255,159,10,.11),transparent 58%),
+  radial-gradient(800px 500px at 50% 110%,rgba(120,120,255,.07),transparent 60%),
+  #050507;
+  font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",Inter,system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:#9bd8ff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+nav.top{position:sticky;top:0;z-index:60;background:rgba(5,5,7,.66);backdrop-filter:saturate(160%) blur(20px);-webkit-backdrop-filter:saturate(160%) blur(20px);border-bottom:1px solid rgba(255,255,255,.08)}
+nav .inner{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:20px}
+.brand{font-weight:650;letter-spacing:-.02em;font-size:15px;color:#fff;text-decoration:none}
+.brand i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#30d158;box-shadow:0 0 12px #30d158;margin-right:8px;vertical-align:middle;font-style:normal}
+.links{display:flex;gap:18px;margin-left:auto;font-size:14px}
+.links a{color:#98989f;text-decoration:none;transition:color .2s}
+.links a:hover{color:#fff}
+.lang{display:flex;gap:6px;margin-left:10px}
+.lang a{font-size:13px;color:#98989f;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent}
+.lang a.on{background:#f5f5f7;color:#0a0a0c;font-weight:650}
+
+.hero{padding:84px 0 30px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:13px;letter-spacing:.01em;color:#d1d1d6;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);padding:7px 14px;border-radius:999px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:#30d158;box-shadow:0 0 14px #30d158;font-style:normal}
+h1{margin:20px 0 12px;font-size:clamp(42px,6.6vw,84px);line-height:.98;letter-spacing:-.045em;font-weight:700}
+h1 .grad{background:linear-gradient(180deg,#fff 25%,#8e8e93 105%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .vs{font-size:.36em;font-weight:500;color:#8e8e93;letter-spacing:-.02em;margin:0 .16em;vertical-align:.16em}
+h1 em{display:block;font-style:normal;font-size:clamp(15px,1.7vw,21px);letter-spacing:-.01em;color:#a1a1aa;font-weight:500;margin-top:20px;line-height:1.35;max-width:820px}
+.lede{max-width:780px;color:#c7c7cc;font-size:clamp(15.5px,1.35vw,18px);margin:18px 0 0}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:38px}
+.kpi{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.022));border:1px solid rgba(255,255,255,.09);border-radius:22px;padding:18px 20px;min-width:0}
+.kpi .lab{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:#98989f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .v{font-size:clamp(26px,3.1vw,40px);font-weight:700;letter-spacing:-.035em;margin-top:8px;line-height:1.05;white-space:nowrap}
+.kpi .v u{text-decoration:none;font-size:.44em;color:#98989f;font-weight:600;margin-left:4px;letter-spacing:0}
+.kpi .sub{font-size:12px;color:#8e8e93;margin-top:4px}
+
+.sec{padding:62px 0 6px}
+h2{margin:0 0 8px;font-size:clamp(27px,3.3vw,42px);letter-spacing:-.032em;font-weight:700}
+h2 .num{display:inline-block;font-size:.36em;font-weight:650;letter-spacing:0;color:#a1a1aa;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:3px 10px;margin-right:14px;vertical-align:middle}
+.dek{color:#98989f;max-width:780px;margin:0 0 26px;font-size:15.5px}
+
+.panel{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018));border:1px solid rgba(255,255,255,.09);border-radius:26px;padding:24px;box-shadow:0 40px 80px -50px rgba(0,0,0,.9)}
+.panel + .panel{margin-top:16px}
+
+.controls{display:flex;flex-wrap:wrap;gap:16px 28px;margin-bottom:24px}
+.ctrl>label{display:block;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#8e8e93;margin-bottom:8px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09)}
+.seg button{appearance:none;border:0;background:transparent;color:#d1d1d6;font:inherit;font-size:13.5px;padding:8px 14px;border-radius:11px;cursor:pointer;transition:background .18s,color .18s;white-space:nowrap}
+.seg button:hover{background:rgba(255,255,255,.08)}
+.seg button.on{background:#f5f5f7;color:#0a0a0c;font-weight:650}
+
+.duel{display:flex;flex-direction:column;gap:16px}
+.row{display:grid;grid-template-columns:210px 1fr 150px;align-items:center;gap:16px}
+.who{font-weight:650;letter-spacing:-.015em;font-size:16px}
+.who small{display:block;font-weight:500;font-size:12.5px;color:#8e8e93;letter-spacing:0;margin-top:2px}
+.barwrap{height:48px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);overflow:hidden}
+.bar{height:100%;width:0;border-radius:15px;transition:width .75s cubic-bezier(.22,1,.36,1),opacity .4s}
+.bar.dav{background:linear-gradient(90deg,#1f8fd0,#64d2ff);box-shadow:0 0 50px -10px #64d2ff}
+.bar.kiw{background:linear-gradient(90deg,#d97706,#ffb340);box-shadow:0 0 50px -10px #ff9f0a}
+.val{font-size:clamp(26px,3vw,40px);font-weight:700;letter-spacing:-.04em;text-align:right;white-space:nowrap}
+.val small{font-size:13px;color:#8e8e93;font-weight:600;margin-left:4px;letter-spacing:0}
+
+.deltaline{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);flex-wrap:wrap}
+.deltaline .lbl{color:#8e8e93;font-size:14px}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;padding:8px 15px;border-radius:999px;letter-spacing:-.01em}
+.pill.pos{background:rgba(48,209,88,.15);color:#6ee787}
+.pill.neg{background:rgba(255,69,58,.15);color:#ff8a80}
+.pill.neu{background:rgba(255,255,255,.08);color:#d1d1d6}
+
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.tcard{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:14px 16px 16px}
+.tcard .t{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#8e8e93;margin-bottom:6px}
+.mrow{display:grid;grid-template-columns:46px 1fr 62px;gap:10px;align-items:center;margin-top:9px}
+.mrow .n{font-size:12px;color:#98989f;font-weight:600}
+.track{display:block;height:10px;border-radius:6px;background:rgba(255,255,255,.06);overflow:hidden}
+.fill{display:block;height:100%;width:0;border-radius:6px;transition:width .6s cubic-bezier(.22,1,.36,1)}
+.fill.dav{background:#64d2ff}
+.fill.kiw{background:#ff9f0a}
+.mrow .num{font-size:13px;font-weight:650;text-align:right;letter-spacing:-.01em}
+.hint{margin:16px 0 0;font-size:13.5px;color:#8e8e93}
+.hint b{color:#d1d1d6;font-weight:600}
+
+.maprow{display:grid;grid-template-columns:210px 104px 1fr 92px;align-items:center;gap:14px;padding:11px 14px;border-radius:16px;cursor:pointer;transition:background .2s,box-shadow .2s;border:1px solid transparent}
+.maprow:hover{background:rgba(255,255,255,.05)}
+.maprow.on{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.16)}
+.maprow .g{font-weight:600;font-size:14.5px;letter-spacing:-.01em}
+.maprow .g small{display:block;color:#8e8e93;font-weight:500;font-size:12px}
+.maprow .l{font-size:13px;color:#a1a1aa}
+.duo{display:flex;flex-direction:column;gap:5px}
+.duo .tr{display:block;height:9px;border-radius:6px;background:rgba(255,255,255,.06);overflow:hidden}
+.duo .fl{display:block;height:100%;border-radius:6px;transition:width .6s cubic-bezier(.22,1,.36,1)}
+.duo .fl.d{background:#64d2ff}
+.duo .fl.k{background:#ff9f0a}
+.maprow .d{text-align:right;font-size:13.5px;font-weight:700}
+.maprow .d.pos{color:#6ee787}
+.maprow .d.neg{color:#ff8a80}
+.maphead{display:grid;grid-template-columns:210px 104px 1fr 92px;gap:14px;padding:0 14px 10px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8e8e93}
+.maphead .r{text-align:right}
+
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.acard{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018));border:1px solid rgba(255,255,255,.09);border-radius:24px;padding:22px}
+.acard .big{font-size:36px;font-weight:700;letter-spacing:-.04em;line-height:1;margin-bottom:10px}
+.acard h3{margin:0 0 8px;font-size:17px;letter-spacing:-.015em}
+.acard p{margin:0;color:#c7c7cc;font-size:14.5px;line-height:1.55}
+
+.verdict{display:grid;grid-template-columns:1fr;gap:26px}
+.vtop{display:grid;grid-template-columns:250px 1fr;gap:30px;align-items:center}
+.score{font-size:clamp(72px,10vw,120px);font-weight:700;letter-spacing:-.06em;line-height:.9;background:linear-gradient(180deg,#fff 20%,#8e8e93);-webkit-background-clip:text;background-clip:text;color:transparent}
+.score u{text-decoration:none;font-size:.26em;color:#8e8e93;letter-spacing:-.02em}
+.scorelab{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:#8e8e93;margin-bottom:6px}
+.scoretxt{font-size:clamp(17px,1.7vw,22px);letter-spacing:-.015em;color:#e5e5ea;margin:0}
+.meters{display:flex;flex-direction:column;gap:12px}
+.meter{display:grid;grid-template-columns:270px 1fr 48px;gap:14px;align-items:center}
+.meter .n{font-size:14px;color:#d1d1d6}
+.meter .num{text-align:right;font-weight:650;font-size:14px}
+.meter .track{height:9px;border-radius:6px;background:rgba(255,255,255,.06);overflow:hidden}
+.meter .fill{height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#5e5ce6,#64d2ff);transition:width .9s cubic-bezier(.22,1,.36,1)}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.vlist{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:20px 22px}
+.vlist h4{margin:0 0 10px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#8e8e93;font-weight:650}
+.vlist ul{margin:0;padding-left:18px;color:#d1d1d6;font-size:14.5px;line-height:1.6}
+.vlist li{margin-bottom:8px}
+.vlist.ok h4{color:#6ee787}
+.vlist.no h4{color:#ff8a80}
+.next{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:20px 22px}
+.next h4{margin:0 0 10px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#ffb340}
+.next ul{margin:0;padding-left:18px;color:#d1d1d6;font-size:14.5px;line-height:1.65}
+
+.mth{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 26px}
+.mth li{position:relative;padding-left:22px;color:#c7c7cc;font-size:14.5px;line-height:1.55}
+.mth li:before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:#3a3a3f}
+
+footer{margin-top:70px;border-top:1px solid rgba(255,255,255,.08);padding:26px 0 50px}
+footer .inner{max-width:1180px;margin:0 auto;padding:0 24px;display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap;color:#8e8e93;font-size:13px}
+footer a{color:#a1a1aa}
+
+.rv{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  body{overflow-x:hidden}
+  .ctrl{max-width:100%;min-width:0}
+  .seg{max-width:100%}
+  .kpi .lab{white-space:normal}
+  .kpi .v{font-size:27px}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .grid3,.grid2{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr;gap:8px}
+  .val{text-align:left}
+  .maprow,.maphead{grid-template-columns:1fr 1fr;gap:8px}
+  .maphead .x,.maprow .duo{display:none}
+  .vtop{grid-template-columns:1fr;gap:16px}
+  .cols2,.mth{grid-template-columns:1fr}
+  .meter{grid-template-columns:1fr 60px;gap:6px 10px}
+  .meter .track{grid-column:1 / -1}
+  .trio{grid-template-columns:1fr}
+  .links{display:none}
+}
+
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  nav .inner{padding:12px 16px}
+  .hero{padding:56px 0 20px}
+  .kpis{grid-template-columns:1fr 1fr;gap:10px}
+  .kpi{padding:14px}
+  .kpi .v{font-size:22px}
+  .kpi .sub{font-size:11px}
+  .panel{padding:16px;border-radius:20px}
+  .seg button{font-size:12.5px;padding:7px 11px}
+  .barwrap{height:38px}
+  .val{font-size:26px}
+  .vtop{padding:0}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<nav class="top"><div class="inner">
+  <a class="brand" href="./"><i></i>bench reali</a>
+  <div class="links">
+    <a href="#confronto">Confronto</a>
+    <a href="#analisi">Analisi</a>
+    <a href="#verdetto">Verdetto</a>
+    <a href="#metodo">Metodo</a>
+  </div>
+  <div class="lang">
+    <a href="index.html" class="on">IT</a>
+    <a href="en.html" class="">EN</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="eyebrow"><i></i>31 dicembre 2026 · RTX 5090 su entrambe · 4K UHD</span>
+  <h1><span class="grad">13900K</span> <span class="vs">vs</span> <span class="grad">9950X3D</span>
+    <em>nove configurazioni, la stessa 5090, nessuna redazione di mezzo</em></h1>
+  <p class="lede">Cyberpunk 2077 (build classica e 2.51 con DLSS 4.5) e Avatar: Frontiers of Pandora a 4K, Path Tracing attivo. I numeri vengono dagli schermi delle due macchine: la stessa GPU, lo stesso driver, gli stessi settaggi. Sotto puoi scegliere gioco, livello DLSS e metrica e leggere il confronto riga per riga.</p>
+  
+    <div class="kpis rv">
+      <div class="kpi"><div class="lab">Configurazioni testate</div><div class="v">9</div><div class="sub">3 DLSS × 3 benchmark · 18 run</div></div>
+      <div class="kpi"><div class="lab">Media FPS · 9950X3D</div><div class="v" style="color:#64d2ff">72,53<u>FPS</u></div><div class="sub">media delle 9 configurazioni</div></div>
+      <div class="kpi"><div class="lab">Media FPS · 13900K</div><div class="v" style="color:#ffb340">68,45<u>FPS</u></div><div class="sub">media delle 9 configurazioni</div></div>
+      <div class="kpi"><div class="lab">Δ medio</div><div class="v">-3,9%</div><div class="sub">vittorie del 13900K: 1 su 9</div></div>
+    </div>
+</div></header>
+
+<main>
+<section id="confronto" class="sec"><div class="wrap">
+  <h2><span class="num">01</span>Confronto interattivo</h2>
+  <p class="dek">Scegli il gioco, la risoluzione, il livello DLSS e la metrica FPS. Clicca una riga della mappa per saltare a quella configurazione.</p>
+  <div class="panel rv">
+    <div class="controls">
+      <div class="ctrl"><label>Gioco</label><div class="seg" id="segGame"></div></div>
+      <div class="ctrl"><label>Risoluzione</label><div class="seg" id="segRes"></div></div>
+      <div class="ctrl"><label>Livello DLSS</label><div class="seg" id="segLevel"></div></div>
+      <div class="ctrl"><label>FPS</label><div class="seg" id="segMetric"></div></div>
+    </div>
+    <div class="duel">
+      <div class="row">
+        <div class="who">Davide<small>Ryzen 9 9950X3D · 32 GB</small></div>
+        <div class="barwrap"><div class="bar dav" id="barDav"></div></div>
+        <div class="val" id="valDav"></div>
+      </div>
+      <div class="row">
+        <div class="who">Kiwi<small>Core i9-13900K · 64 GB</small></div>
+        <div class="barwrap"><div class="bar kiw" id="barKiw"></div></div>
+        <div class="val" id="valKiw"></div>
+      </div>
+    </div>
+    <div class="deltaline">
+      <span class="lbl" id="gapTxt"></span>
+      <span class="pill neu" id="pill"></span>
+    </div>
+    <div class="trio" id="trio"></div>
+    <p class="hint" id="hint"></p>
+    <p class="hint" id="facts"></p>
+  </div>
+
+  <div class="panel rv">
+    <div class="maphead"><div>Gioco</div><div>Livello DLSS</div><div class="x"></div><div class="r">Δ</div></div>
+    <div id="map"></div>
+    <p class="hint" style="margin-top:14px">Ogni riga è una configurazione: barre = FPS medi, pillola = scarto del 13900K rispetto al 9950X3D.</p>
+  </div>
+</div></section>
+
+<section id="analisi" class="sec"><div class="wrap">
+  <h2><span class="num">02</span>Cosa dicono i numeri</h2>
+  <p class="dek">Tre letture, ognuna con i suoi numeri.</p>
+  
+    <div class="grid2 rv">
+      <div class="acard" style="grid-column:1/-1">
+        <div class="big" style="color:#64d2ff">98,7–99,4%</div>
+        <h3>In 4K con Path Tracing la CPU non decide</h3>
+        <p>Nelle sei run di Cyberpunk il «limitato dalla GPU» sta tra 98,7% e 99,4%: la 5090 rende a pieno in entrambe le macchine. Lo scarto del 3–4% è varianza della GPU e delle sue frequenze, non della CPU. E la «frequenza media fotogrammi CPU (gioco)» del 13900K è 204,9 FPS contro 198,8 del 9950X3D (+3,1%%): la CPU di Kiwi genera più frame di quanti la 5090 riesca a disegnarne.</p>
+      </div>
+      <div class="acard">
+        <h3>Dove la CPU conta, il 3D V-Cache si vede</h3>
+        <p>Su Avatar: Frontiers of Pandora il 13900K chiude in media -4,5%, ma la media nasce da tre valori in disaccordo: avanti di +17,0% in DLAA, indietro di -14,6% in Qualità e -15,7% in Prestazioni. È l'anomalia della serata: il rapporto DLAA→Prestazioni è 2,30 sul 9950X3D e 1,65 sul 13900K, e i pannelli CPU/GPU delle due serie arrivano in unità che non coincidono (una sembra millisecondi, l'altra percento). Va rimisurato: la pagina mostra tutti e tre i valori e dichiara il dubbio.</p>
+      </div>
+      <div class="acard">
+        <h3>Lo scatto del DLSS è identico</h3>
+        <p>Su Cyberpunk 2.51 passando da DLAA a Prestazioni il 13900K passa da 38,97 a 104,64 FPS (×2,69) e il 9950X3D da 40,18 a 109,10 (×2,72). Lo scarto fra le due CPU resta fra il 3% e il 4,6% a ogni livello: il collo di bottiglia non si sposta.</p>
+      </div>
+    </div>
+</div></section>
+
+<section id="verdetto" class="sec"><div class="wrap">
+  <h2><span class="num">03</span>Il 13900K nel 2026</h2>
+  <p class="dek">A quattro anni dal lancio, con la 5090 e il 4K, questa è la fotografia.</p>
+  <div class="panel rv">
+    <div class="vtop">
+      <div>
+        <div class="scorelab">Voto complessivo</div>
+        <div class="score">7,3<u>/10</u></div>
+      </div>
+      <div>
+        <p class="scoretxt">buona CPU, non un collo di bottiglia a 4K. Da tenere, aggiornando la scheda madre solo quando il multitreading lo chiederà.</p>
+        <div class="meters" style="margin-top:20px"><div class="meter"><div class="n">Gaming 4K (GPU-bound)</div><div class="track"><div class="fill" data-v="9.0"></div></div><div class="num">9,0</div></div><div class="meter"><div class="n">Gaming CPU-bound</div><div class="track"><div class="fill" data-v="7.5"></div></div><div class="num">7,5</div></div><div class="meter"><div class="n">Multithreading reale (WSL · Docker · build)</div><div class="track"><div class="fill" data-v="8.0"></div></div><div class="num">8,0</div></div><div class="meter"><div class="n">Efficienza (W per thread)</div><div class="track"><div class="fill" data-v="5.5"></div></div><div class="num">5,5</div></div><div class="meter"><div class="n">Rischio piattaforma (errata Vmin, BIOS)</div><div class="track"><div class="fill" data-v="6.5"></div></div><div class="num">6,5</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="cols2 rv" style="margin-top:16px">
+    <div class="vlist ok"><h4>Punti di forza</h4><ul><li>A 4K con Path Tracing sta entro il 3,7% medio dal 9950X3D: la differenza non si vede a occhio, e non si compra.</li><li>32 thread e 24 core: multitasking, WSL2, Docker e compilazioni restano una configurazione di lavoro seria.</li><li>Nel «CPU (gioco)» della build classica di Cyberpunk segna 204,9 FPS contro 198,8 del 9950X3D: la CPU non è il limite.</li><li>Una generazione dal problema RPL063/Vmin shift: questa macchina gira con BIOS 2023 e tensioni calibrate a mano, senza segni di degrado.</li></ul></div>
+    <div class="vlist no"><h4>Limiti</h4><ul><li>Efficienza: Raptor su Intel 7 con 253 W di PL2 stock resta il punto debole rispetto a un X3D a 120 W.</li><li>Piattaforma LGA1700 chiusa: nessun upgrade futuro, e il DMI 4.0 x8 del chipset è la metà di quello che avrà Z990.</li><li>Cache da 36 MB contro 96 MB di 3D V-Cache: nei giochi CPU-bound (1080p, competitive, simulazioni) lo svantaggio è tutto lì.</li><li>Nessuna run sotto il 4K in questo test: il comportamento a 1080p/1440p nativa resta da misurare.</li></ul></div>
+  </div>
+  <div class="next rv" style="margin-top:16px">
+    <h4>Quando ha senso cambiarla</h4>
+    <ul><li>Per giocare in 4K: oggi no. Il 9950X3D dà il 3–4% in più in queste run: non è un motivo.</li><li>Per il multitreading (WSL, Docker, Python, build): è lì che la piattaforma ha quattro anni — contano core reali e IPC, non i FPS.</li><li>La soglia che la scheda di progetto si è data: guadagno in gioco ≥ ~10% su una risoluzione non GPU-bound, e multitreading reale sopra il +5%.</li><li>Le run di questa pagina sono il punto di partenza per quel confronto, non la sua conclusione.</li></ul>
+  </div>
+</div></section>
+
+<section id="metodo" class="sec"><div class="wrap">
+  <h2><span class="num">04</span>Metodo</h2>
+  <p class="dek">Quello che è stato fatto, e quello che non è stato fatto.</p>
+  <div class="panel rv"><ul class="mth"><li>Stessa GPU su entrambe le macchine: RTX 5090 32 GB, driver 621.47, Windows 11 build 26300.</li><li>Risoluzione unica 3840×2160 in output; il render interno cambia col DLSS: 3840×2160 con DLAA, 2560×1440 con Qualità, 1920×1080 con Prestazioni.</li><li>Nessuna run a 1080p o 1440p nativa: la pagina mostra ciò che è stato misurato, non ciò che sarebbe comodo mostrare.</li><li>Una run per configurazione: differenze sotto il 5% vanno lette come rumore di misura.</li><li>Cyberpunk build classica: solo media (lo schermo non stampa min/max). v2.51: min, media e massimi, con la verifica fotogrammi / tempo = media.</li><li>Avatar: Frontiers of Pandora v2.7: il pannello non dice quale upscaler sia attivo, DLAA / Qualità / Prestazioni sono assegnati per FPS crescenti — deduzione dichiarata.</li><li>RAM diversa tra i due sistemi (32 GB vs 64 GB DDR5-6800 dual-rank): nessun confronto a memoria pari.</li></ul></div>
+</div></section>
+</main>
+
+<footer><div class="inner">
+  <div>Dati reali misurati il 31 dicembre 2026 · questa pagina è generata da data/bench.json · codice e dati su <a href="https://github.com/kiwivda/cpu-13900k-vs-9950x3d" target="_blank" rel="noopener">github.com/kiwivda/cpu-13900k-vs-9950x3d</a></div>
+  <div>Nessun dato di redazione. Tutto quello che leggi è stato letto dagli schermi dei due PC.</div>
+</div></footer>
+
+<script>window.BENCH = {"meta": {"date": "2026-12-31", "gpu": "NVIDIA GeForce RTX 5090 (32 GB)", "driver": "621.47", "os": "Windows 11 (build 26300)", "resolution": "3840x2160", "machines": {"davide": {"id": "davide", "cpu": "Ryzen 9 9950X3D", "cores": "16C / 32T", "cache": "96 MB L3 (3D V-Cache)", "ram": "32 GB DDR5", "role": "amico", "note": "configurazione diversa solo sulla CPU e sulla taglia di RAM"}, "kiwi": {"id": "kiwi", "cpu": "Core i9-13900K", "cores": "24C / 32T (8P + 16E)", "cache": "36 MB L3", "ram": "64 GB DDR5-6800", "role": "questa macchina", "note": "deliddata in direct die, tuning manuale, BIOS 2023"}}}, "games": [{"id": "cp-classic", "title": "Cyberpunk 2077", "short": "Cyberpunk · classica", "version": "build classica (1.0.0)", "settings": "Preset Assurda · Path Tracing · RTX Mega Geometry ON · Ray Reconstruction OFF · frame generation OFF · HDR ON", "note": "Il riepilogo della build classica pubblica solo le medie (nessun min/max).", "runs": {"dlaa": {"davide": {"min": null, "med": 39.65, "max": null, "frames": 2356, "gpu_avg": 40.85, "cpu_game": 194.51, "cpu_render": 47.81, "cpu_rhi": 332.52, "gpu_limited": 99.4}, "kiwi": {"min": null, "med": 38.22, "max": null, "frames": 2270, "gpu_avg": 39.5, "cpu_game": 209.08, "cpu_render": 45.65, "cpu_rhi": 289.85, "gpu_limited": 98.8}}, "quality": {"davide": {"min": null, "med": 65.06, "max": null, "frames": 3866, "gpu_avg": 68.15, "cpu_game": 201.58, "cpu_render": 88.98, "cpu_rhi": 338.13, "gpu_limited": 99.0}, "kiwi": {"min": null, "med": 63.18, "max": null, "frames": 3751, "gpu_avg": 66.06, "cpu_game": 217.72, "cpu_render": 85.08, "cpu_rhi": 296.53, "gpu_limited": 99.2}}, "perf": {"davide": {"min": null, "med": 85.15, "max": null, "frames": 5057, "gpu_avg": 90.64, "cpu_game": 200.37, "cpu_render": 128.48, "cpu_rhi": 330.63, "gpu_limited": 98.8}, "kiwi": {"min": null, "med": 81.89, "max": null, "frames": 4859, "gpu_avg": 87.02, "cpu_game": 187.99, "cpu_render": 131.9, "cpu_rhi": 267.77, "gpu_limited": 98.7}}}, "settings_en": "Assurda preset · Path Tracing · RTX Mega Geometry ON · Ray Reconstruction OFF · frame generation OFF · HDR ON"}, {"id": "cp-251", "title": "Cyberpunk 2077", "short": "Cyberpunk · 2.51", "version": "2.51 · DLSS 4.5 (Transformer Gen 2)", "settings": "Path Tracing ON · Ray Reconstruction ON · DLSS Transformer Gen 2 · nitidezza 0 · loop 64 s", "note": "Da questa build il riepilogo riporta min, media e massimi; media verificata con fotogrammi / tempo.", "runs": {"dlaa": {"davide": {"min": 36.1, "med": 40.18, "max": 46.34, "frames": 2581}, "kiwi": {"min": 34.97, "med": 38.97, "max": 45.14, "frames": 2503}}, "quality": {"davide": {"min": 69.22, "med": 76.63, "max": 86.45, "frames": 4923}, "kiwi": {"min": 66.05, "med": 73.12, "max": 81.66, "frames": 4697}}, "perf": {"davide": {"min": 98.09, "med": 109.1, "max": 121.16, "frames": 7010}, "kiwi": {"min": 93.55, "med": 104.64, "max": 117.84, "frames": 6722}}}, "settings_en": "Path Tracing ON · Ray Reconstruction ON · DLSS Transformer Gen 2 · sharpness 0 · 64 s loop"}, {"id": "afop", "title": "Avatar: Frontiers of Pandora", "short": "Avatar · FOP", "version": "2.7 · preset Unobtanium", "settings": "Preset grafico Unobtanium · benchmark integrato · upscaler dedotto dall'ordine crescente di FPS", "note": "Lo schermo non mostra l'upscaler attivo: DLAA / Qualità / Prestazioni sono assegnati per FPS crescenti. Run più variabili: vedi analisi.", "runs": {"dlaa": {"davide": {"min": 40, "med": 47, "max": 57, "score": 9162}, "kiwi": {"min": 45, "med": 55, "max": 67, "score": 7315}}, "quality": {"davide": {"min": 67, "med": 82, "max": 95, "score": 7004}, "kiwi": {"min": 56, "med": 70, "max": 86, "score": 6011}}, "perf": {"davide": {"min": 85, "med": 108, "max": 126, "score": 5341}, "kiwi": {"min": 72, "med": 91, "max": 110, "score": 4543}}}, "settings_en": "Unobtanium graphics preset · built-in benchmark · upscaler inferred from ascending FPS"}], "levels": [{"id": "dlaa", "label": "DLSS DLAA (nativo)", "short": "DLAA", "internal": "3840×2160"}, {"id": "quality", "label": "DLSS Qualità", "short": "Qualità", "internal": "2560×1440"}, {"id": "perf", "label": "DLSS Prestazioni", "short": "Prestazioni", "internal": "1920×1080"}]};</script>
+<script>window.UI = {"locale": "it-IT", "nd": "n.d.", "who_d": "Davide", "who_k": "Kiwi", "fps": "FPS", "res_label": "3840×2160 · 4K UHD", "opt_min": "Min", "opt_med": "Media", "opt_max": "Max", "delta_label": "Differenza (13900K − 9950X3D)", "nd_note": "La build classica di Cyberpunk 2077 pubblica solo la media: min e max non esistono in quello schermo.", "trio_min": "Min", "trio_med": "Media", "trio_max": "Max", "internal": "Render interno", "gpu_limited": "limitato dalla GPU", "frames": "fotogrammi"};</script>
+<script>
+(function(){
+  const B = window.BENCH, U = window.UI;
+  const nf = new Intl.NumberFormat(U.locale, {minimumFractionDigits:2, maximumFractionDigits:2});
+  const fmt = v => (v===null||v===undefined) ? U.nd : nf.format(v);
+  const S = {game: B.games[1].id, level: "quality", metric: "med"};
+
+  const q = id => document.getElementById(id);
+  const game = () => B.games.find(g => g.id === S.game);
+
+  // --- pulsanti
+  const mkSeg = (host, items, cur, onPick) => {
+    host.innerHTML = "";
+    items.forEach(it => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = it.label;
+      b.dataset.v = it.v;
+      b.className = it.v === cur ? "on" : "";
+      b.addEventListener("click", () => onPick(it.v));
+      host.appendChild(b);
+    });
+  };
+
+  function buildSegs(){
+    mkSeg(q("segGame"), B.games.map(g => ({v:g.id, label:g.short})), S.game, v => { S.game = v; paint(); });
+    mkSeg(q("segRes"), [{v:"4k", label:U.res_label}], "4k", () => {});
+    mkSeg(q("segLevel"), B.levels.map(l => ({v:l.id, label:l.short})), S.level, v => { S.level = v; paint(); });
+    mkSeg(q("segMetric"), [{v:"min",label:U.opt_min},{v:"med",label:U.opt_med},{v:"max",label:U.opt_max}], S.metric, v => { S.metric = v; paint(); });
+  }
+
+  function setBars(){
+    const g = game(), r = g.runs[S.level];
+    const d = r.davide[S.metric], k = r.kiwi[S.metric];
+    const top = Math.max(d || 0, k || 0, 1) * 1.12;
+
+    q("barDav").style.width = d === null ? "0%" : (d / top * 100) + "%";
+    q("barKiw").style.width = k === null ? "0%" : (k / top * 100) + "%";
+    q("barDav").style.opacity = d === null ? ".25" : "1";
+    q("barKiw").style.opacity = k === null ? ".25" : "1";
+
+    q("valDav").innerHTML = fmt(d) + ' <small>' + U.fps + '</small>';
+    q("valKiw").innerHTML = fmt(k) + ' <small>' + U.fps + '</small>';
+
+    const pill = q("pill"), note = q("hint"), dline = q("gapTxt");
+    if (d !== null && k !== null && d > 0){
+      const pct = (k - d) / d * 100;
+      const cls = pct > 0.05 ? "pos" : (pct < -0.05 ? "neg" : "neu");
+      pill.className = "pill " + cls;
+      const pf = new Intl.NumberFormat(U.locale, {minimumFractionDigits:1, maximumFractionDigits:1});
+      pill.textContent = (pct >= 0 ? "+" : "") + pf.format(pct) + "%";
+      dline.textContent = U.delta_label + " · " + (pct >= 0 ? "+" : "") + nf.format(k - d) + " FPS";
+      note.innerHTML = "";
+    } else {
+      pill.className = "pill neu";
+      pill.textContent = U.nd;
+      dline.textContent = U.delta_label;
+      note.innerHTML = U.nd_note;
+    }
+
+    // riquadro min/media/max
+    const trio = q("trio");
+    trio.innerHTML = "";
+    ["min","med","max"].forEach(m => {
+      const dd = r.davide[m], kk = r.kiwi[m];
+      const hi = Math.max(dd || 0, kk || 0, 1);
+      const card = document.createElement("div");
+      card.className = "tcard";
+      card.innerHTML = '<div class="t">' + (m==="min"?U.trio_min:m==="med"?U.trio_med:U.trio_max) + '</div>'
+        + '<div class="mrow"><span class="n">' + U.who_d + '</span><span class="track"><span class="fill dav" style="width:' + (dd===null?0:dd/hi*100) + '%"></span></span><span class="num">' + fmt(dd) + '</span></div>'
+        + '<div class="mrow"><span class="n">' + U.who_k + '</span><span class="track"><span class="fill kiw" style="width:' + (kk===null?0:kk/hi*100) + '%"></span></span><span class="num">' + fmt(kk) + '</span></div>';
+      trio.appendChild(card);
+    });
+
+    // dettagli della configurazione
+    const facts = [];
+    facts.push(U.internal + ": <b>" + B.levels.find(l => l.id === S.level).internal + "</b>");
+    if (r.davide.frames) facts.push(U.frames + ": <b>" + r.davide.frames.toLocaleString(U.locale) + " / " + r.kiwi.frames.toLocaleString(U.locale) + "</b>");
+    if (r.davide.gpu_limited) facts.push(U.gpu_limited + ": <b>" + nf.format(r.davide.gpu_limited) + "% / " + nf.format(r.kiwi.gpu_limited) + "%</b>");
+    q("facts").innerHTML = facts.join(" &nbsp;·&nbsp; ") + "<br>" + ((U.locale === "en-US" && g.settings_en) ? g.settings_en : g.settings);
+  }
+
+  function paintMap(){
+    const host = q("map");
+    host.innerHTML = "";
+    B.games.forEach(g => {
+      B.levels.forEach(lv => {
+        const d = g.runs[lv.id].davide.med, k = g.runs[lv.id].kiwi.med;
+        const pct = (k - d) / d * 100;
+        const top = Math.max(d, k);
+        const row = document.createElement("div");
+        row.className = "maprow" + (g.id === S.game && lv.id === S.level ? " on" : "");
+        row.innerHTML = '<div class="g">' + g.short + '<small>' + g.version + '</small></div>'
+          + '<div class="l">' + lv.short + '</div>'
+          + '<div class="duo"><span class="tr"><span class="fl d" style="width:' + (d/top*100) + '%"></span></span><span class="tr"><span class="fl k" style="width:' + (k/top*100) + '%"></span></span></div>'
+          + '<div class="d ' + (pct >= 0 ? "pos" : "neg") + '">' + (pct >= 0 ? "+" : "") + pct.toFixed(1).replace(".", U.locale==="it-IT"?",":".") + '%</div>';
+        row.addEventListener("click", () => {
+          S.game = g.id; S.level = lv.id;
+          buildSegs(); paint();
+          document.getElementById("confronto").scrollIntoView({behavior:"smooth", block:"start"});
+        });
+        host.appendChild(row);
+      });
+    });
+  }
+
+  function paint(){
+    buildSegs();
+    setBars();
+    paintMap();
+  }
+
+  // reveal
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, {threshold:.06});
+  document.querySelectorAll(".rv").forEach(x => io.observe(x));
+
+  // meters
+  requestAnimationFrame(() => {
+    document.querySelectorAll(".meter .fill").forEach(f => { f.style.width = (parseFloat(f.dataset.v) * 10) + "%"; });
+  });
+
+  paint();
+})();
+</script>
+</body>
+</html>

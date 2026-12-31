@@ -1,0 +1,240 @@
+{
+  "meta": {
+    "date": "2026-12-31",
+    "gpu": "NVIDIA GeForce RTX 5090 (32 GB)",
+    "driver": "621.47",
+    "os": "Windows 11 (build 26300)",
+    "resolution": "3840x2160",
+    "machines": {
+      "davide": {
+        "id": "davide",
+        "cpu": "Ryzen 9 9950X3D",
+        "cores": "16C / 32T",
+        "cache": "96 MB L3 (3D V-Cache)",
+        "ram": "32 GB DDR5",
+        "role": "amico",
+        "note": "configurazione diversa solo sulla CPU e sulla taglia di RAM"
+      },
+      "kiwi": {
+        "id": "kiwi",
+        "cpu": "Core i9-13900K",
+        "cores": "24C / 32T (8P + 16E)",
+        "cache": "36 MB L3",
+        "ram": "64 GB DDR5-6800",
+        "role": "questa macchina",
+        "note": "deliddata in direct die, tuning manuale, BIOS 2023"
+      }
+    }
+  },
+  "games": [
+    {
+      "id": "cp-classic",
+      "title": "Cyberpunk 2077",
+      "short": "Cyberpunk · classica",
+      "version": "build classica (1.0.0)",
+      "settings": "Preset Assurda · Path Tracing · RTX Mega Geometry ON · Ray Reconstruction OFF · frame generation OFF · HDR ON",
+      "note": "Il riepilogo della build classica pubblica solo le medie (nessun min/max).",
+      "runs": {
+        "dlaa": {
+          "davide": {
+            "min": null,
+            "med": 39.65,
+            "max": null,
+            "frames": 2356,
+            "gpu_avg": 40.85,
+            "cpu_game": 194.51,
+            "cpu_render": 47.81,
+            "cpu_rhi": 332.52,
+            "gpu_limited": 99.4
+          },
+          "kiwi": {
+            "min": null,
+            "med": 38.22,
+            "max": null,
+            "frames": 2270,
+            "gpu_avg": 39.5,
+            "cpu_game": 209.08,
+            "cpu_render": 45.65,
+            "cpu_rhi": 289.85,
+            "gpu_limited": 98.8
+          }
+        },
+        "quality": {
+          "davide": {
+            "min": null,
+            "med": 65.06,
+            "max": null,
+            "frames": 3866,
+            "gpu_avg": 68.15,
+            "cpu_game": 201.58,
+            "cpu_render": 88.98,
+            "cpu_rhi": 338.13,
+            "gpu_limited": 99.0
+          },
+          "kiwi": {
+            "min": null,
+            "med": 63.18,
+            "max": null,
+            "frames": 3751,
+            "gpu_avg": 66.06,
+            "cpu_game": 217.72,
+            "cpu_render": 85.08,
+            "cpu_rhi": 296.53,
+            "gpu_limited": 99.2
+          }
+        },
+        "perf": {
+          "davide": {
+            "min": null,
+            "med": 85.15,
+            "max": null,
+            "frames": 5057,
+            "gpu_avg": 90.64,
+            "cpu_game": 200.37,
+            "cpu_render": 128.48,
+            "cpu_rhi": 330.63,
+            "gpu_limited": 98.8
+          },
+          "kiwi": {
+            "min": null,
+            "med": 81.89,
+            "max": null,
+            "frames": 4859,
+            "gpu_avg": 87.02,
+            "cpu_game": 187.99,
+            "cpu_render": 131.9,
+            "cpu_rhi": 267.77,
+            "gpu_limited": 98.7
+          }
+        }
+      },
+      "settings_en": "Assurda preset · Path Tracing · RTX Mega Geometry ON · Ray Reconstruction OFF · frame generation OFF · HDR ON"
+    },
+    {
+      "id": "cp-251",
+      "title": "Cyberpunk 2077",
+      "short": "Cyberpunk · 2.51",
+      "version": "2.51 · DLSS 4.5 (Transformer Gen 2)",
+      "settings": "Path Tracing ON · Ray Reconstruction ON · DLSS Transformer Gen 2 · nitidezza 0 · loop 64 s",
+      "note": "Da questa build il riepilogo riporta min, media e massimi; media verificata con fotogrammi / tempo.",
+      "runs": {
+        "dlaa": {
+          "davide": {
+            "min": 36.1,
+            "med": 40.18,
+            "max": 46.34,
+            "frames": 2581
+          },
+          "kiwi": {
+            "min": 34.97,
+            "med": 38.97,
+            "max": 45.14,
+            "frames": 2503
+          }
+        },
+        "quality": {
+          "davide": {
+            "min": 69.22,
+            "med": 76.63,
+            "max": 86.45,
+            "frames": 4923
+          },
+          "kiwi": {
+            "min": 66.05,
+            "med": 73.12,
+            "max": 81.66,
+            "frames": 4697
+          }
+        },
+        "perf": {
+          "davide": {
+            "min": 98.09,
+            "med": 109.1,
+            "max": 121.16,
+            "frames": 7010
+          },
+          "kiwi": {
+            "min": 93.55,
+            "med": 104.64,
+            "max": 117.84,
+            "frames": 6722
+          }
+        }
+      },
+      "settings_en": "Path Tracing ON · Ray Reconstruction ON · DLSS Transformer Gen 2 · sharpness 0 · 64 s loop"
+    },
+    {
+      "id": "afop",
+      "title": "Avatar: Frontiers of Pandora",
+      "short": "Avatar · FOP",
+      "version": "2.7 · preset Unobtanium",
+      "settings": "Preset grafico Unobtanium · benchmark integrato · upscaler dedotto dall'ordine crescente di FPS",
+      "note": "Lo schermo non mostra l'upscaler attivo: DLAA / Qualità / Prestazioni sono assegnati per FPS crescenti. Run più variabili: vedi analisi.",
+      "runs": {
+        "dlaa": {
+          "davide": {
+            "min": 40,
+            "med": 47,
+            "max": 57,
+            "score": 9162
+          },
+          "kiwi": {
+            "min": 45,
+            "med": 55,
+            "max": 67,
+            "score": 7315
+          }
+        },
+        "quality": {
+          "davide": {
+            "min": 67,
+            "med": 82,
+            "max": 95,
+            "score": 7004
+          },
+          "kiwi": {
+            "min": 56,
+            "med": 70,
+            "max": 86,
+            "score": 6011
+          }
+        },
+        "perf": {
+          "davide": {
+            "min": 85,
+            "med": 108,
+            "max": 126,
+            "score": 5341
+          },
+          "kiwi": {
+            "min": 72,
+            "med": 91,
+            "max": 110,
+            "score": 4543
+          }
+        }
+      },
+      "settings_en": "Unobtanium graphics preset · built-in benchmark · upscaler inferred from ascending FPS"
+    }
+  ],
+  "levels": [
+    {
+      "id": "dlaa",
+      "label": "DLSS DLAA (nativo)",
+      "short": "DLAA",
+      "internal": "3840×2160"
+    },
+    {
+      "id": "quality",
+      "label": "DLSS Qualità",
+      "short": "Qualità",
+      "internal": "2560×1440"
+    },
+    {
+      "id": "perf",
+      "label": "DLSS Prestazioni",
+      "short": "Prestazioni",
+      "internal": "1920×1080"
+    }
+  ]
+}
