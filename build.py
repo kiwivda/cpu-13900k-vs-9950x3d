@@ -90,8 +90,9 @@ R_CPUG = min(10.0, 10.0 * cpu_g_km / cpu_g_dm)
 R_MT = min(10.0, 10.0 * 23418.0 / 22628.0)      # GB6 MT: 13900K 23.418 (run 12/12/2026), 9950X3D 22.628
 R_EFF = 10.0 * 120.0 / 253.0                     # W: 9950X3D 120 W TDP, 13900K 253 W PL2
 R_CACHE = 10.0 * 36.0 / 96.0                     # L3: 36 MB vs 96 MB
+# l'efficienza (W per thread) resta tra i Limiti ma NON entra nel voto: e' un conto da scheda tecnica
 RATINGS = [("g4k", round(R_G4K, 2)), ("worst", round(R_WORST, 2)), ("cpug", round(R_CPUG, 2)),
-           ("mt", round(R_MT, 2)), ("eff", round(R_EFF, 2)), ("cache", round(R_CACHE, 2))]
+           ("mt", round(R_MT, 2)), ("cache", round(R_CACHE, 2))]
 overall = sum(v for _, v in RATINGS) / len(RATINGS)
 
 STATS = {
@@ -106,7 +107,7 @@ STATS = {
     "cpu_game_pct": round(cpu_g_pct, 2),
     "gpu_limited_range": [gpu_lim_min, gpu_lim_max],
     "cp251_scale_kiwi": round(scale_k, 2), "cp251_scale_davide": round(scale_d, 2),
-    "overall_rating": round(overall, 1), "ratings": {k: v for k, v in RATINGS},
+    "overall_rating": round(overall, 1), "ratings": {k: v for k, v in RATINGS}, "eff_off_score": round(R_EFF, 2),
 }
 print("STATS " + json.dumps(STATS, ensure_ascii=False))
 
@@ -179,7 +180,8 @@ T = {
         "m_cache": "Cache L3 · 36 MB contro 96 MB",
         "score_ref": "riferimento: 9950X3D = 10",
         "score_lab": "Voto complessivo",
-        "score_txt": "Con il 9950X3D a 10 su ogni voce, il 13900K vale 7,7: su Gears of War: E-Day e Cyberpunk 2077 2.51 a 4K sta entro il 3,7%, in Avatar: Frontiers of Pandora resta 15% indietro a ogni livello DLSS, e paga 36 MB di cache contro 96 e 253 W contro 120.",
+        "score_note": "Fuori dal calcolo: l'efficienza in watt per thread (4,7 — 253 W contro 120 W). Resta scritta tra i Limiti come conto da scheda tecnica, ma per chi usa la macchina non pesa: si raffredda, si tiene, si accetta.",
+        "score_txt": "Con il 9950X3D a 10 su ogni voce, il 13900K vale 8,3: su Gears of War: E-Day e Cyberpunk 2077 2.51 a 4K sta entro il 3,7%, in Avatar: Frontiers of Pandora resta 15% indietro a ogni livello DLSS, e paga 36 MB di cache contro 96.",
         "m_g4k": "Gaming 4K · media 9 configurazioni", "m_gcpu": "Frame-rate CPU in gioco (Gears E-Day)", "m_mt": "Multithreading · Geekbench 6 MT",
         "m_eff": "Efficienza · W per thread (253 vs 120)", "m_plat": "Cache L3 · 36 MB contro 96 MB",
         "par_eye": "Il paradosso",
@@ -195,7 +197,7 @@ T = {
         "v_ok_t": "Punti di forza",
         "v_no_t": "Limiti",
         "v_ok": ["Su Gears of War: E-Day e Cyberpunk 2077 2.51 a 4K sta entro il 3,7% medio dal 9950X3D: la differenza non si vede a occhio, e non si compra.", "32 thread e 24 core: multitasking, WSL2, Docker e compilazioni restano una configurazione di lavoro seria.", "Nel «CPU (gioco)» di Gears of War: E-Day segna {cpu_k} FPS contro {cpu_d} del 9950X3D: la CPU non è il limite.", "Una generazione dal problema RPL063/Vmin shift: questa macchina gira con BIOS 2023 e tensioni calibrate a mano, senza segni di degrado."],
-        "v_no": ["In Avatar: Frontiers of Pandora (preset Unobtanium) il 9950X3D va circa il 15% più veloce a ogni livello DLSS: il primo caso in cui la CPU fa la differenza anche a 4K.", "Efficienza: Raptor su Intel 7 con 253 W di PL2 stock resta il punto debole rispetto a un X3D a 120 W.", "Piattaforma LGA1700 chiusa: nessun upgrade futuro, e il DMI 4.0 x8 del chipset è la metà di quello che avrà Z990.", "Cache da 36 MB contro 96 MB di 3D V-Cache: si vede anche a 4K — il 15% di AFOP parte da qui.", "Nessuna run sotto il 4K in questo test: il comportamento a 1080p/1440p nativa resta da misurare."],
+        "v_no": ["In Avatar: Frontiers of Pandora (preset Unobtanium) il 9950X3D va circa il 15% più veloce a ogni livello DLSS: il primo caso in cui la CPU fa la differenza anche a 4K.", "Efficienza: Raptor su Intel 7 con 253 W di PL2 stock resta indietro rispetto a un X3D a 120 W (fuori dal voto: conto da scheda tecnica).", "Piattaforma LGA1700 chiusa: nessun upgrade futuro, e il DMI 4.0 x8 del chipset è la metà di quello che avrà Z990.", "Cache da 36 MB contro 96 MB di 3D V-Cache: si vede anche a 4K — il 15% di AFOP parte da qui.", "Nessuna run sotto il 4K in questo test: il comportamento a 1080p/1440p nativa resta da misurare."],
         "v_next_t": "Quando ha senso cambiarla",
         "v_next": ["Regola: si cambia piattaforma solo con almeno il 30% in più su minimi, medi e massimi misurati. Qui il guadagno migliore è il 15,7% (Avatar, DLSS Prestazioni) e la mediana su 9 configurazioni è −4,1%: sotto la soglia non si compra.", "In FPS: sette configurazioni su nove stanno tra 1,2 e 7 FPS sotto (mediana −3,5 sul medio, −5,3 sul minimo, −6,4 sul massimo). Gli unici due casi oltre i 7 FPS sono Avatar in Qualità (−12) e Prestazioni (−17). Sono inezie, non un upgrade.", "Il conto: 9950X3D + scheda madre + RAM e contorno supera i 1.500 €. Con quel prezzo, un guadagno sotto il 30% non si giustifica in nessuna voce.", "Il multitreading (WSL, Docker, Python, build) è l'unico argomento che regge: ma anche lì serve un +30% misurato, altrimenti si aspetta. Le run di questa pagina sono il punto di partenza per quel confronto, non la sua conclusione."],
         "s4": "Metodo",
@@ -257,7 +259,8 @@ T = {
         "m_cache": "L3 cache · 36 MB against 96 MB",
         "score_ref": "reference: 9950X3D = 10",
         "score_lab": "Overall score",
-        "score_txt": "With the 9950X3D set to 10 in every row, the 13900K scores 7.7: within 3.7% on Gears of War: E-Day and Cyberpunk 2077 2.51 at 4K, 15% behind in Avatar: Frontiers of Pandora at every DLSS level, and it pays for 36 MB of cache against 96 and 253 W against 120.",
+        "score_note": "Left out of the score: efficiency in watts per thread (4.7 — 253 W against 120 W). It stays under Weaknesses as a spec-sheet entry card, but for someone who actually uses the machine it does not weigh: you cool it, you keep it, you accept it.",
+        "score_txt": "With the 9950X3D set to 10 in every row, the 13900K scores 8.3: within 3.7% on Gears of War: E-Day and Cyberpunk 2077 2.51 at 4K, 15% behind in Avatar: Frontiers of Pandora at every DLSS level, and it pays for 36 MB of cache against 96.",
         "m_g4k": "4K gaming · mean of 9 configurations", "m_gcpu": "In-game CPU frame rate (Gears E-Day)", "m_mt": "Multithreading · Geekbench 6 MT",
         "m_eff": "Efficiency · W per thread (253 vs 120)", "m_plat": "L3 cache · 36 MB against 96 MB",
         "par_eye": "The paradox",
@@ -273,7 +276,7 @@ T = {
         "v_ok_t": "Strengths",
         "v_no_t": "Limits",
         "v_ok": ["On Gears of War: E-Day and Cyberpunk 2077 2.51 at 4K it sits 3.7% on average from the 9950X3D: you cannot see the difference, and you do not buy it.", "32 threads across 24 cores: multitasking, WSL2, Docker and builds remain serious work configuration.", "In the Gears of War: E-Day CPU (game) figure it scores {cpu_k} FPS against {cpu_d} for the 9950X3D: the CPU is not the limit.", "One generation past the RPL063/Vmin shift story: this machine runs a 2023 BIOS with hand-calibrated voltages and no sign of degradation."],
-        "v_no": ["In Avatar: Frontiers of Pandora (Unobtanium preset) the 9950X3D is about 15% faster at every DLSS level: the first case where the CPU matters at 4K too.", "Efficiency: Raptor on Intel 7 at 253 W stock PL2 is still the weak spot next to a 120 W X3D.", "LGA1700 is a closed platform: no future upgrade, and the chipset's DMI 4.0 x8 is half of what Z990 will bring.", "36 MB of cache against 96 MB of 3D V-Cache: it shows at 4K too — AFOP's 15% starts here.", "No sub-4K run in this test: behaviour at native 1080p/1440p is still to be measured."],
+        "v_no": ["In Avatar: Frontiers of Pandora (Unobtanium preset) the 9950X3D is about 15% faster at every DLSS level: the first case where the CPU matters at 4K too.", "Efficiency: Raptor on Intel 7 at 253 W stock PL2 still trails a 120 W X3D (outside the score: a spec-sheet entry).", "LGA1700 is a closed platform: no future upgrade, and the chipset's DMI 4.0 x8 is half of what Z990 will bring.", "36 MB of cache against 96 MB of 3D V-Cache: it shows at 4K too — AFOP's 15% starts here.", "No sub-4K run in this test: behaviour at native 1080p/1440p is still to be measured."],
         "v_next_t": "When replacing it makes sense",
         "v_next": ["Rule: you swap platforms only for at least 30% more on measured minimums, averages and maximums. Here the best gain is 15.7% (Avatar, DLSS Performance) and the median over 9 configurations is −4.1%: below the threshold you do not buy.", "In FPS terms seven configurations out of nine sit between 1.2 and 7 FPS behind (median −3.5 on the mean, −5.3 on the minimum, −6.4 on the maximum). The only two cases beyond 7 FPS are Avatar Quality (−12) and Performance (−17). Trivia, not an upgrade.", "The bill: 9950X3D + motherboard + RAM and the rest tops 1,500 €. At that price a gain below 30% is not justified in any row.", "Multithreading (WSL, Docker, Python, builds) is the only argument that holds — but even there you need a measured +30%, otherwise you wait. These runs are the starting point for that comparison, not its conclusion."],
         "s4": "Method",
@@ -461,6 +464,9 @@ footer a{color:#a1a1aa}
 .par-eye{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#8fd3ff;font-weight:700;margin-bottom:10px}
 .paradox h3{margin:0 0 10px;font-size:27px;font-weight:800;letter-spacing:-.022em;line-height:1.18;text-wrap:balance}
 .paradox p{margin:0;color:#dcdce1;font-size:17.5px;line-height:1.62;text-wrap:pretty}
+
+
+.scorenote{margin:14px 0 0;font-size:14.5px;color:#9a9aa2;line-height:1.5}
 
 @media (max-width:980px){
   body{overflow-x:hidden}
@@ -808,6 +814,7 @@ def page(lang):
       <div>
         <p class="scoretxt">{t['score_txt']}</p>
         <div class="meters" style="margin-top:20px">{meters}</div>
+        <p class="scorenote">{t['score_note']}</p>
       </div>
     </div>
   </div>

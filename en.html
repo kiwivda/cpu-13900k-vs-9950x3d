@@ -181,6 +181,9 @@ footer a{color:#a1a1aa}
 .paradox h3{margin:0 0 10px;font-size:27px;font-weight:800;letter-spacing:-.022em;line-height:1.18;text-wrap:balance}
 .paradox p{margin:0;color:#dcdce1;font-size:17.5px;line-height:1.62;text-wrap:pretty}
 
+
+.scorenote{margin:14px 0 0;font-size:14.5px;color:#9a9aa2;line-height:1.5}
+
 @media (max-width:980px){
   body{overflow-x:hidden}
   .ctrl{max-width:100%;min-width:0}
@@ -325,11 +328,12 @@ footer a{color:#a1a1aa}
     <div class="vtop">
       <div>
         <div class="scorelab">Overall score · reference: 9950X3D = 10</div>
-        <div class="score">7.7<u>/10</u></div>
+        <div class="score">8.3<u>/10</u></div>
       </div>
       <div>
-        <p class="scoretxt">With the 9950X3D set to 10 in every row, the 13900K scores 7.7: within 3.7% on Gears of War: E-Day and Cyberpunk 2077 2.51 at 4K, 15% behind in Avatar: Frontiers of Pandora at every DLSS level, and it pays for 36 MB of cache against 96 and 253 W against 120.</p>
-        <div class="meters" style="margin-top:20px"><div class="meter"><div class="n">4K gaming · mean of 9 configurations</div><div class="track"><div class="fill" data-v="9.21"></div></div><div class="num">9.2</div></div><div class="meter"><div class="n">4K gaming · worst case (Avatar DLAA)</div><div class="track"><div class="fill" data-v="8.43"></div></div><div class="num">8.4</div></div><div class="meter"><div class="n">In-game CPU frame rate (Gears E-Day)</div><div class="track"><div class="fill" data-v="10.0"></div></div><div class="num">10.0</div></div><div class="meter"><div class="n">Multithreading · Geekbench 6 MT</div><div class="track"><div class="fill" data-v="10.0"></div></div><div class="num">10.0</div></div><div class="meter"><div class="n">Efficiency · W per thread (253 vs 120)</div><div class="track"><div class="fill" data-v="4.74"></div></div><div class="num">4.7</div></div><div class="meter"><div class="n">L3 cache · 36 MB against 96 MB</div><div class="track"><div class="fill" data-v="3.75"></div></div><div class="num">3.8</div></div></div>
+        <p class="scoretxt">With the 9950X3D set to 10 in every row, the 13900K scores 8.3: within 3.7% on Gears of War: E-Day and Cyberpunk 2077 2.51 at 4K, 15% behind in Avatar: Frontiers of Pandora at every DLSS level, and it pays for 36 MB of cache against 96.</p>
+        <div class="meters" style="margin-top:20px"><div class="meter"><div class="n">4K gaming · mean of 9 configurations</div><div class="track"><div class="fill" data-v="9.21"></div></div><div class="num">9.2</div></div><div class="meter"><div class="n">4K gaming · worst case (Avatar DLAA)</div><div class="track"><div class="fill" data-v="8.43"></div></div><div class="num">8.4</div></div><div class="meter"><div class="n">In-game CPU frame rate (Gears E-Day)</div><div class="track"><div class="fill" data-v="10.0"></div></div><div class="num">10.0</div></div><div class="meter"><div class="n">Multithreading · Geekbench 6 MT</div><div class="track"><div class="fill" data-v="10.0"></div></div><div class="num">10.0</div></div><div class="meter"><div class="n">L3 cache · 36 MB against 96 MB</div><div class="track"><div class="fill" data-v="3.75"></div></div><div class="num">3.8</div></div></div>
+        <p class="scorenote">Left out of the score: efficiency in watts per thread (4.7 — 253 W against 120 W). It stays under Weaknesses as a spec-sheet entry card, but for someone who actually uses the machine it does not weigh: you cool it, you keep it, you accept it.</p>
       </div>
     </div>
   </div>
@@ -350,7 +354,7 @@ footer a{color:#a1a1aa}
   </div>
   <div class="cols2 rv" style="margin-top:16px">
     <div class="vlist ok"><h4>Strengths</h4><ul><li>On Gears of War: E-Day and Cyberpunk 2077 2.51 at 4K it sits 3.7% on average from the 9950X3D: you cannot see the difference, and you do not buy it.</li><li>32 threads across 24 cores: multitasking, WSL2, Docker and builds remain serious work configuration.</li><li>In the Gears of War: E-Day CPU (game) figure it scores 204.9 FPS against 198.8 for the 9950X3D: the CPU is not the limit.</li><li>One generation past the RPL063/Vmin shift story: this machine runs a 2023 BIOS with hand-calibrated voltages and no sign of degradation.</li></ul></div>
-    <div class="vlist no"><h4>Limits</h4><ul><li>In Avatar: Frontiers of Pandora (Unobtanium preset) the 9950X3D is about 15% faster at every DLSS level: the first case where the CPU matters at 4K too.</li><li>Efficiency: Raptor on Intel 7 at 253 W stock PL2 is still the weak spot next to a 120 W X3D.</li><li>LGA1700 is a closed platform: no future upgrade, and the chipset's DMI 4.0 x8 is half of what Z990 will bring.</li><li>36 MB of cache against 96 MB of 3D V-Cache: it shows at 4K too — AFOP's 15% starts here.</li><li>No sub-4K run in this test: behaviour at native 1080p/1440p is still to be measured.</li></ul></div>
+    <div class="vlist no"><h4>Limits</h4><ul><li>In Avatar: Frontiers of Pandora (Unobtanium preset) the 9950X3D is about 15% faster at every DLSS level: the first case where the CPU matters at 4K too.</li><li>Efficiency: Raptor on Intel 7 at 253 W stock PL2 still trails a 120 W X3D (outside the score: a spec-sheet entry).</li><li>LGA1700 is a closed platform: no future upgrade, and the chipset's DMI 4.0 x8 is half of what Z990 will bring.</li><li>36 MB of cache against 96 MB of 3D V-Cache: it shows at 4K too — AFOP's 15% starts here.</li><li>No sub-4K run in this test: behaviour at native 1080p/1440p is still to be measured.</li></ul></div>
   </div>
   <div class="next rv" style="margin-top:16px">
     <h4>When replacing it makes sense</h4>
