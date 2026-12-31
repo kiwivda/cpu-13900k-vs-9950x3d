@@ -169,7 +169,7 @@
       "short": "Avatar · FOP",
       "version": "2.7 · preset Unobtanium",
       "settings": "Preset grafico Unobtanium · benchmark integrato · upscaler dedotto dall'ordine crescente di FPS",
-      "note": "Lo schermo non mostra l'upscaler attivo: DLAA / Qualità / Prestazioni sono assegnati per FPS crescenti. Run più variabili: vedi analisi.",
+      "note": "DLAA del 13900K sostituito dallo screenshot afop 2026-12-31 16-36-16_1 (28 FPS, punteggio 5548) al posto della run 13-48-40_5 (55 FPS) che non era DLAA. Gli screenshot non mostrano l'upscaler attivo: Qualità e Prestazioni restano assegnati per FPS crescenti.",
       "runs": {
         "dlaa": {
           "davide": {
@@ -179,10 +179,10 @@
             "score": 9162
           },
           "kiwi": {
-            "min": 45,
-            "med": 55,
-            "max": 67,
-            "score": 7315
+            "min": 24,
+            "med": 28,
+            "max": 33,
+            "score": 5548
           }
         },
         "quality": {
@@ -214,7 +214,8 @@
           }
         }
       },
-      "settings_en": "Unobtanium graphics preset · built-in benchmark · upscaler inferred from ascending FPS"
+      "settings_en": "Unobtanium graphics preset · built-in benchmark · upscaler inferred from ascending FPS",
+      "note_en": "13900K DLAA replaced by screenshot afop 2026-12-31 16-36-16_1 (28 FPS, score 5548) instead of the 13-48-40_5 run (55 FPS), which was not DLAA. The screens do not show the active upscaler: Quality and Performance are still assigned by ascending FPS."
     }
   ],
   "levels": [

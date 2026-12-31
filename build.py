@@ -63,6 +63,8 @@ scale_d = cp251_k["perf"]["davide"]["med"] / cp251_k["dlaa"]["davide"]["med"]
 # scala AFOP: rapporto Prestazioni / DLAA (segnale dell'anomalia)
 afop = next(g for g in B["games"] if g["id"] == "afop")["runs"]
 afop_scale_d = afop["perf"]["davide"]["med"] / afop["dlaa"]["davide"]["med"]
+afop_q_ratio_k = afop["quality"]["kiwi"]["med"] / afop["dlaa"]["kiwi"]["med"]
+afop_q_ratio_d = afop["quality"]["davide"]["med"] / afop["dlaa"]["davide"]["med"]
 afop_scale_k = afop["perf"]["kiwi"]["med"] / afop["dlaa"]["kiwi"]["med"]
 
 RATINGS = [("g4k", 9.0), ("gcpu", 7.5), ("mt", 8.0), ("eff", 5.5), ("plat", 6.5)]
@@ -79,6 +81,7 @@ STATS = {
     "gpu_limited_range": [gpu_lim_min, gpu_lim_max],
     "cp251_scale_kiwi": round(scale_k, 2), "cp251_scale_davide": round(scale_d, 2),
     "afop_scale_kiwi": round(afop_scale_k, 2), "afop_scale_davide": round(afop_scale_d, 2),
+    "afop_q_ratio_kiwi": round(afop_q_ratio_k, 2), "afop_q_ratio_davide": round(afop_q_ratio_d, 2),
     "overall_rating": round(overall, 1),
 }
 print("STATS " + json.dumps(STATS, ensure_ascii=False))
@@ -118,7 +121,7 @@ T = {
         "kpi1l": "Configurazioni testate", "kpi1s": "3 DLSS × 3 benchmark · 18 run",
         "kpi2l": "Media FPS · 9950X3D", "kpi2s": "media delle 9 configurazioni",
         "kpi3l": "Media FPS · 13900K", "kpi3s": "media delle 9 configurazioni",
-        "kpi4l": "Δ medio", "kpi4s": "vittorie del 13900K: {w} su {n}",
+        "kpi4l": "Δ mediano", "kpi4s": "mediana su 9 configurazioni · media {m} · vittorie 13900K {w}/{n}",
         "s1": "Confronto interattivo",
         "s1dek": "Scegli il gioco, la risoluzione, il livello DLSS e la metrica FPS. Clicca una riga della mappa per saltare a quella configurazione.",
         "l_game": "Gioco", "l_res": "Risoluzione", "l_dlss": "Livello DLSS", "l_metric": "FPS",
@@ -142,8 +145,8 @@ T = {
         "s2dek": "Tre letture, ognuna con i suoi numeri.",
         "c1t": "In 4K con Path Tracing la CPU non decide",
         "c1p": "Nelle sei run di Cyberpunk il «limitato dalla GPU» sta tra {glmin}% e {glmax}%: la 5090 rende a pieno in entrambe le macchine. Lo scarto del 3–4% è varianza della GPU e delle sue frequenze, non della CPU. E la «frequenza media fotogrammi CPU (gioco)» del 13900K è {cpu_k} FPS contro {cpu_d} del 9950X3D ({cpu_pct}%): la CPU di Kiwi genera più frame di quanti la 5090 riesca a disegnarne.",
-        "c2t": "Dove la CPU conta, il 3D V-Cache si vede",
-        "c2p": "Su Avatar: Frontiers of Pandora il 13900K chiude in media {afop}, ma la media nasce da tre valori in disaccordo: avanti di {afop_dlaa} in DLAA, indietro di {afop_q} in Qualità e {afop_p} in Prestazioni. È l'anomalia della serata: il rapporto DLAA→Prestazioni è {sc_d} sul 9950X3D e {sc_k} sul 13900K, e i pannelli CPU/GPU delle due serie arrivano in unità che non coincidono (una sembra millisecondi, l'altra percento). Va rimisurato: la pagina mostra tutti e tre i valori e dichiara il dubbio.",
+        "c2t": "Avatar: Frontiers of Pandora, il DLAA corretto cambia il quadro",
+        "c2p": "Con lo screenshot DLAA giusto (28 FPS medi, 24–33, punteggio 5548) il 13900K è indietro di {afop_dlaa} in DLAA, {afop_q} in Qualità e {afop_p} in Prestazioni: media {afop}. Il DLAA però resta fuori scala: da DLAA a Qualità il 13900K fa ×{qrk} mentre il 9950X3D fa ×{qrd}, e il rapporto DLAA→Prestazioni è {sc_k} contro {sc_d}. O quella run ha qualcosa di strano, o il DLAA di Avatar sul 13900K va rimisurato; i pannelli CPU/GPU delle due serie, in più, usano unità che non coincidono.",
         "c3t": "Lo scatto del DLSS è identico",
         "c3p": "Su Cyberpunk 2.51 passando da DLAA a Prestazioni il 13900K passa da {k_dlaa} a {k_perf} FPS (×{sc_km}) e il 9950X3D da {d_dlaa} a {d_perf} (×{sc_dm}). Lo scarto fra le due CPU resta fra il 3% e il 4,6% a ogni livello: il collo di bottiglia non si sposta.",
         "s3": "Il 13900K nel 2026",
@@ -154,13 +157,13 @@ T = {
         "m_eff": "Efficienza (W per thread)", "m_plat": "Rischio piattaforma (errata Vmin, BIOS)",
         "v_ok_t": "Punti di forza",
         "v_no_t": "Limiti",
-        "v_ok": ["A 4K con Path Tracing sta entro il 3,7% medio dal 9950X3D: la differenza non si vede a occhio, e non si compra.", "32 thread e 24 core: multitasking, WSL2, Docker e compilazioni restano una configurazione di lavoro seria.", "Nel «CPU (gioco)» della build classica di Cyberpunk segna {cpu_k} FPS contro {cpu_d} del 9950X3D: la CPU non è il limite.", "Una generazione dal problema RPL063/Vmin shift: questa macchina gira con BIOS 2023 e tensioni calibrate a mano, senza segni di degrado."],
+        "v_ok": ["Su Cyberpunk 2077 a 4K con Path Tracing sta entro il 3,7% medio dal 9950X3D: la differenza non si vede a occhio, e non si compra.", "32 thread e 24 core: multitasking, WSL2, Docker e compilazioni restano una configurazione di lavoro seria.", "Nel «CPU (gioco)» della build classica di Cyberpunk segna {cpu_k} FPS contro {cpu_d} del 9950X3D: la CPU non è il limite.", "Una generazione dal problema RPL063/Vmin shift: questa macchina gira con BIOS 2023 e tensioni calibrate a mano, senza segni di degrado."],
         "v_no": ["Efficienza: Raptor su Intel 7 con 253 W di PL2 stock resta il punto debole rispetto a un X3D a 120 W.", "Piattaforma LGA1700 chiusa: nessun upgrade futuro, e il DMI 4.0 x8 del chipset è la metà di quello che avrà Z990.", "Cache da 36 MB contro 96 MB di 3D V-Cache: nei giochi CPU-bound (1080p, competitive, simulazioni) lo svantaggio è tutto lì.", "Nessuna run sotto il 4K in questo test: il comportamento a 1080p/1440p nativa resta da misurare."],
         "v_next_t": "Quando ha senso cambiarla",
         "v_next": ["Per giocare in 4K: oggi no. Il 9950X3D dà il 3–4% in più in queste run: non è un motivo.", "Per il multitreading (WSL, Docker, Python, build): è lì che la piattaforma ha quattro anni — contano core reali e IPC, non i FPS.", "La soglia che la scheda di progetto si è data: guadagno in gioco ≥ ~10% su una risoluzione non GPU-bound, e multitreading reale sopra il +5%.", "Le run di questa pagina sono il punto di partenza per quel confronto, non la sua conclusione."],
         "s4": "Metodo",
         "s4dek": "Quello che è stato fatto, e quello che non è stato fatto.",
-        "mth": ["Stessa GPU su entrambe le macchine: RTX 5090 32 GB, driver 621.47, Windows 11 build 26300.", "Risoluzione unica 3840×2160 in output; il render interno cambia col DLSS: 3840×2160 con DLAA, 2560×1440 con Qualità, 1920×1080 con Prestazioni.", "Nessuna run a 1080p o 1440p nativa: la pagina mostra ciò che è stato misurato, non ciò che sarebbe comodo mostrare.", "Una run per configurazione: differenze sotto il 5% vanno lette come rumore di misura.", "Cyberpunk build classica: solo media (lo schermo non stampa min/max). v2.51: min, media e massimi, con la verifica fotogrammi / tempo = media.", "Avatar: Frontiers of Pandora v2.7: il pannello non dice quale upscaler sia attivo, DLAA / Qualità / Prestazioni sono assegnati per FPS crescenti — deduzione dichiarata.", "RAM diversa tra i due sistemi (32 GB vs 64 GB DDR5-6800 dual-rank): nessun confronto a memoria pari."],
+        "mth": ["Stessa GPU su entrambe le macchine: RTX 5090 32 GB, driver 621.47, Windows 11 build 26300.", "Risoluzione unica 3840×2160 in output; il render interno cambia col DLSS: 3840×2160 con DLAA, 2560×1440 con Qualità, 1920×1080 con Prestazioni.", "Nessuna run a 1080p o 1440p nativa: la pagina mostra ciò che è stato misurato, non ciò che sarebbe comodo mostrare.", "Una run per configurazione: differenze sotto il 5% vanno lette come rumore di misura.", "Cyberpunk build classica: solo media (lo schermo non stampa min/max). v2.51: min, media e massimi, con la verifica fotogrammi / tempo = media.", "Avatar: Frontiers of Pandora v2.7: il pannello non dice quale upscaler sia attivo; il DLAA del 13900K è confermato dallo screenshot dedicato (28 FPS), Qualità e Prestazioni restano assegnati per FPS crescenti — deduzione dichiarata.", "RAM diversa tra i due sistemi (32 GB vs 64 GB DDR5-6800 dual-rank): nessun confronto a memoria pari."],
         "f_left": "Dati reali misurati il 31 dicembre 2026 · questa pagina è generata da data/bench.json · codice e dati su",
         "f_right": "Nessun dato di redazione. Tutto quello che leggi è stato letto dagli schermi dei due PC.",
         "youare": "Sei su",
@@ -178,7 +181,7 @@ T = {
         "kpi1l": "Configurations tested", "kpi1s": "3 DLSS levels × 3 benchmarks · 18 runs",
         "kpi2l": "Mean FPS · 9950X3D", "kpi2s": "average of the 9 configurations",
         "kpi3l": "Mean FPS · 13900K", "kpi3s": "average of the 9 configurations",
-        "kpi4l": "Mean delta", "kpi4s": "13900K wins: {w} out of {n}",
+        "kpi4l": "Median delta", "kpi4s": "median across 9 configurations · mean {m} · 13900K wins {w}/{n}",
         "s1": "Interactive comparison",
         "s1dek": "Pick the game, the resolution, the DLSS level and the FPS metric. Click a row in the map to jump to that configuration.",
         "l_game": "Game", "l_res": "Resolution", "l_dlss": "DLSS level", "l_metric": "FPS",
@@ -202,8 +205,8 @@ T = {
         "s2dek": "Three readings, each with its numbers.",
         "c1t": "At 4K with Path Tracing the CPU is not in charge",
         "c1p": "Across the six Cyberpunk runs the GPU-limited figure sits between {glmin}% and {glmax}%: the 5090 is fully loaded on both machines. The 3–4% gap is GPU clock variance, not CPU. And the 13900K's CPU (game) frame rate is {cpu_k} FPS against {cpu_d} for the 9950X3D ({cpu_pct}%): Kiwi's CPU produces more frames than the 5090 can draw.",
-        "c2t": "Where the CPU matters, the 3D V-Cache shows",
-        "c2p": "On Avatar: Frontiers of Pandora the 13900K averages {afop}, but that average comes from three disagreeing values: {afop_dlaa} ahead in DLAA, {afop_q} behind in Quality and {afop_p} in Performance. That is the anomaly of the evening: the DLAA→Performance ratio is {sc_d} on the 9950X3D and {sc_k} on the 13900K, and the CPU/GPU panels of the two series use units that do not match (one looks like milliseconds, the other like percent). It needs a re-run: the page shows all three values and states the doubt.",
+        "c2t": "Avatar: Frontiers of Pandora: the corrected DLAA changes the picture",
+        "c2p": "With the right DLAA screenshot (28 mean FPS, 24–33, score 5548) the 13900K is {afop_dlaa} behind in DLAA, {afop_q} in Quality and {afop_p} in Performance: mean {afop}. The DLAA is still off the curve though: from DLAA to Quality the 13900K gains ×{qrk} while the 9950X3D gains ×{qrd}, and the DLAA→Performance ratio is {sc_k} against {sc_d}. Either that run has something odd going on, or Avatar DLAA on the 13900K needs a re-run; on top of that the CPU/GPU panels of the two series use units that do not match.",
         "c3t": "The DLSS jump is the same",
         "c3p": "On Cyberpunk 2.51, going from DLAA to Performance, the 13900K moves from {k_dlaa} to {k_perf} FPS (×{sc_km}) and the 9950X3D from {d_dlaa} to {d_perf} (×{sc_dm}). The gap between the two CPUs stays between 3% and 4.6% at every level: the bottleneck does not move.",
         "s3": "The 13900K in 2026",
@@ -214,13 +217,13 @@ T = {
         "m_eff": "Efficiency (W per thread)", "m_plat": "Platform risk (Vmin errata, BIOS)",
         "v_ok_t": "Strengths",
         "v_no_t": "Limits",
-        "v_ok": ["At 4K with Path Tracing it sits 3.7% on average from the 9950X3D: you cannot see the difference, and you do not buy it.", "32 threads across 24 cores: multitasking, WSL2, Docker and builds remain serious work configuration.", "In the classic Cyberpunk CPU (game) figure it scores {cpu_k} FPS against {cpu_d} for the 9950X3D: the CPU is not the limit.", "One generation past the RPL063/Vmin shift story: this machine runs a 2023 BIOS with hand-calibrated voltages and no sign of degradation."],
+        "v_ok": ["On Cyberpunk 2077 at 4K with Path Tracing it sits 3.7% on average from the 9950X3D: you cannot see the difference, and you do not buy it.", "32 threads across 24 cores: multitasking, WSL2, Docker and builds remain serious work configuration.", "In the classic Cyberpunk CPU (game) figure it scores {cpu_k} FPS against {cpu_d} for the 9950X3D: the CPU is not the limit.", "One generation past the RPL063/Vmin shift story: this machine runs a 2023 BIOS with hand-calibrated voltages and no sign of degradation."],
         "v_no": ["Efficiency: Raptor on Intel 7 at 253 W stock PL2 is still the weak spot next to a 120 W X3D.", "LGA1700 is a closed platform: no future upgrade, and the chipset's DMI 4.0 x8 is half of what Z990 will bring.", "36 MB of cache against 96 MB of 3D V-Cache: in CPU-bound games (1080p, competitive, simulations) that is the whole story.", "No sub-4K run in this test: behaviour at native 1080p/1440p is still to be measured."],
         "v_next_t": "When replacing it makes sense",
         "v_next": ["For 4K gaming: not today. The 9950X3D gives 3–4% more in these runs, which is not a reason.", "For multithreading (WSL, Docker, Python, builds): that is where the platform is four years old — real cores and IPC matter, not FPS.", "The threshold the project sheet set for itself: gaming gain ≥ ~10% at a non GPU-bound resolution, and real multithreading above +5%.", "These runs are the starting point for that comparison, not its conclusion."],
         "s4": "Method",
         "s4dek": "What was done, and what was not.",
-        "mth": ["Same GPU on both machines: RTX 5090 32 GB, driver 621.47, Windows 11 build 26300.", "Single output resolution, 3840×2160; internal render changes with DLSS: 3840×2160 at DLAA, 2560×1440 at Quality, 1920×1080 at Performance.", "No native 1080p or 1440p runs: the page shows what was measured, not what would be convenient to show.", "One run per configuration: gaps under 5% should be read as measurement noise.", "Classic Cyberpunk build: mean only (that screen prints no min/max). v2.51: min, mean and max, checked with frames / time = mean.", "Avatar: Frontiers of Pandora v2.7: the result panel does not name the active upscaler, DLAA / Quality / Performance are assigned by ascending FPS — a declared deduction.", "Different RAM between the two systems (32 GB vs 64 GB DDR5-6800 dual-rank): no like-for-like memory comparison."],
+        "mth": ["Same GPU on both machines: RTX 5090 32 GB, driver 621.47, Windows 11 build 26300.", "Single output resolution, 3840×2160; internal render changes with DLSS: 3840×2160 at DLAA, 2560×1440 at Quality, 1920×1080 at Performance.", "No native 1080p or 1440p runs: the page shows what was measured, not what would be convenient to show.", "One run per configuration: gaps under 5% should be read as measurement noise.", "Classic Cyberpunk build: mean only (that screen prints no min/max). v2.51: min, mean and max, checked with frames / time = mean.", "Avatar: Frontiers of Pandora v2.7: the result panel does not name the active upscaler; the 13900K DLAA run is confirmed by its own screenshot (28 FPS), Quality and Performance are still assigned by ascending FPS — a declared deduction.", "Different RAM between the two systems (32 GB vs 64 GB DDR5-6800 dual-rank): no like-for-like memory comparison."],
         "f_left": "Real data measured on 31 December 2026 · this page is generated from data/bench.json · code and data on",
         "f_right": "No press data. Every number you read came off the two PCs' screens.",
         "youare": "You are on",
@@ -491,7 +494,7 @@ JS = r"""
     facts.push(U.internal + ": <b>" + B.levels.find(l => l.id === S.level).internal + "</b>");
     if (r.davide.frames) facts.push(U.frames + ": <b>" + r.davide.frames.toLocaleString(U.locale) + " / " + r.kiwi.frames.toLocaleString(U.locale) + "</b>");
     if (r.davide.gpu_limited) facts.push(U.gpu_limited + ": <b>" + nf.format(r.davide.gpu_limited) + "% / " + nf.format(r.kiwi.gpu_limited) + "%</b>");
-    q("facts").innerHTML = facts.join(" &nbsp;·&nbsp; ") + "<br>" + ((U.locale === "en-US" && g.settings_en) ? g.settings_en : g.settings);
+    q("facts").innerHTML = facts.join(" &nbsp;·&nbsp; ") + "<br>" + ((U.locale === "en-US" && g.settings_en) ? g.settings_en : g.settings) + ((g.note) ? "<br><em>" + ((U.locale === "en-US" && g.note_en) ? g.note_en : g.note) + "</em>" : "");
   }
 
   function paintMap(){
@@ -551,7 +554,7 @@ def page(lang):
       <div class="kpi"><div class="lab">{t['kpi1l']}</div><div class="v">{len(med_rows)}</div><div class="sub">{t['kpi1s']}</div></div>
       <div class="kpi"><div class="lab">{t['kpi2l']}</div><div class="v" style="color:#64d2ff">{w(mean_d)}<u>FPS</u></div><div class="sub">{t['kpi2s']}</div></div>
       <div class="kpi"><div class="lab">{t['kpi3l']}</div><div class="v" style="color:#ffb340">{w(mean_k)}<u>FPS</u></div><div class="sub">{t['kpi3s']}</div></div>
-      <div class="kpi"><div class="lab">{t['kpi4l']}</div><div class="v">{fmtx(mean_pct, lang)}</div><div class="sub">{t['kpi4s'].format(w=wins_k, n=len(med_rows))}</div></div>
+      <div class="kpi"><div class="lab">{t['kpi4l']}</div><div class="v">{fmtx(median_pct, lang)}</div><div class="sub">{t['kpi4s'].format(m=fmtx(mean_pct, lang), w=wins_k, n=len(med_rows))}</div></div>
     </div>"""
 
     analysis_cards = f"""
@@ -563,7 +566,7 @@ def page(lang):
       </div>
       <div class="acard">
         <h3>{t['c2t']}</h3>
-        <p>{t['c2p'].format(afop=fmtx(afop_mean_pct, lang), afop_dlaa=fmtx(afop_pct[0], lang), afop_q=fmtx(afop_pct[1], lang), afop_p=fmtx(afop_pct[2], lang), sc_d=w(afop_scale_d), sc_k=w(afop_scale_k))}</p>
+        <p>{t['c2p'].format(afop=fmtx(afop_mean_pct, lang), afop_dlaa=fmtx(afop_pct[0], lang), afop_q=fmtx(afop_pct[1], lang), afop_p=fmtx(afop_pct[2], lang), sc_d=w(afop_scale_d), sc_k=w(afop_scale_k), qrk=w(afop_q_ratio_k), qrd=w(afop_q_ratio_d))}</p>
       </div>
       <div class="acard">
         <h3>{t['c3t']}</h3>
