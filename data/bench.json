@@ -28,12 +28,12 @@
   },
   "games": [
     {
-      "id": "cp-classic",
-      "title": "Cyberpunk 2077",
-      "short": "Cyberpunk · classica",
-      "version": "build classica (1.0.0)",
-      "settings": "Preset Assurda · Path Tracing · RTX Mega Geometry ON · Ray Reconstruction OFF · frame generation OFF · HDR ON",
-      "note": "Il riepilogo della build classica pubblica solo le medie (nessun min/max).",
+      "id": "gow-eday",
+      "title": "Gears of War: E-Day",
+      "short": "Gears of War: E-Day",
+      "version": "build 1.0.0",
+      "settings": "Preset Assurda · ray tracing Assurda · RTX Mega Geometry Sì · Ray Reconstruction No · generazione fotogrammi disattivata · HDR Sì",
+      "note": "Riepilogo benchmark del gioco (build 1.0.0): riporta solo le medie, nessun min/max. E' anche l'unico test che stampa il «limitato dalla GPU».",
       "runs": {
         "dlaa": {
           "davide": {
@@ -108,7 +108,8 @@
           }
         }
       },
-      "settings_en": "Assurda preset · Path Tracing · RTX Mega Geometry ON · Ray Reconstruction OFF · frame generation OFF · HDR ON"
+      "settings_en": "Assurda preset · ray tracing Assurda · RTX Mega Geometry ON · Ray Reconstruction OFF · frame generation OFF · HDR ON",
+      "note_en": "In-game benchmark summary (build 1.0.0): means only, no min/max. Also the only test that prints the GPU-limited figure."
     },
     {
       "id": "cp-251",
