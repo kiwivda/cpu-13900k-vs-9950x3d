@@ -170,7 +170,7 @@
       "short": "Avatar · FOP",
       "version": "2.7 · preset Unobtanium",
       "settings": "Preset grafico Unobtanium · benchmark integrato",
-      "note": "AFOP del 13900K in rimisura: le tre run (55 / 70 / 91 FPS) erano state fatte con l'upscaler DLSS attivo al posto di DLAA/Prestazioni, quindi non sono etichettabili. Il set del 9950X3D resta 47 / 82 / 108 (DLAA, Qualità, Prestazioni).",
+      "note": "AFOP: il DLAA del 13900K è lo screenshot corretto (40 FPS medi, 34–49, punteggio 7796) — quello di prima era con l'override DLSS 5 attivo. Con questo il set torna coerente con lo scaling del 9950X3D. Lo schermo non dichiara l'upscaler: Qualità e Prestazioni restano assegnati per FPS crescenti (70 e 91).",
       "runs": {
         "dlaa": {
           "davide": {
@@ -180,10 +180,10 @@
             "score": 9162
           },
           "kiwi": {
-            "min": null,
-            "med": null,
-            "max": null,
-            "pending": true
+            "min": 34,
+            "med": 40,
+            "max": 49,
+            "score": 7796
           }
         },
         "quality": {
@@ -194,10 +194,10 @@
             "score": 7004
           },
           "kiwi": {
-            "min": null,
-            "med": null,
-            "max": null,
-            "pending": true
+            "min": 56,
+            "med": 70,
+            "max": 86,
+            "score": 6011
           }
         },
         "perf": {
@@ -208,15 +208,15 @@
             "score": 5341
           },
           "kiwi": {
-            "min": null,
-            "med": null,
-            "max": null,
-            "pending": true
+            "min": 72,
+            "med": 91,
+            "max": 110,
+            "score": 4543
           }
         }
       },
       "settings_en": "Unobtanium graphics preset · built-in benchmark",
-      "note_en": "13900K AFOP being re-run: the three runs (55 / 70 / 91 FPS) were taken with the DLSS upscaler on instead of DLAA/Performance, so they cannot be labelled. The 9950X3D set stays 47 / 82 / 108 (DLAA, Quality, Performance)."
+      "note_en": "AFOP: the 13900K DLAA is the corrected screenshot (40 mean FPS, 34–49, score 7796) — the earlier one had the DLSS 5 override active. With it the set matches the 9950X3D scaling. The screen does not name the upscaler: Quality and Performance are still assigned by ascending FPS (70 and 91)."
     }
   ],
   "levels": [
