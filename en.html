@@ -154,6 +154,16 @@ footer a{color:#a1a1aa}
 .rv{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
 .rv.in{opacity:1;transform:none}
 
+
+.setpanel{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018));border:1px solid rgba(255,255,255,.09);border-radius:24px;padding:20px 22px;min-width:0}
+.setpanel h3{margin:0 0 4px;font-size:17px;letter-spacing:-.015em}
+.setpanel .src{font-size:12px;color:#8e8e93;margin-bottom:10px}
+.setpanel .src a{color:#9bd8ff}
+.kv .r{display:grid;grid-template-columns:minmax(140px,44%) 1fr;gap:12px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px;line-height:1.45}
+.kv .r:last-child{border-bottom:0}
+.kv .k{color:#a1a1aa}
+.kv .v{color:#e5e5ea;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;word-break:break-word}
+
 @media (max-width:980px){
   body{overflow-x:hidden}
   .ctrl{max-width:100%;min-width:0}
@@ -171,6 +181,7 @@ footer a{color:#a1a1aa}
   .meter{grid-template-columns:1fr 60px;gap:6px 10px}
   .meter .track{grid-column:1 / -1}
   .trio{grid-template-columns:1fr}
+  .kv .r{grid-template-columns:1fr;gap:2px}
   .links{display:none}
 }
 
@@ -203,6 +214,7 @@ footer a{color:#a1a1aa}
     <a href="#analisi">Analysis</a>
     <a href="#verdetto">Verdict</a>
     <a href="#metodo">Method</a>
+    <a href="#impostazioni">Settings</a>
   </div>
   <div class="lang">
     <a href="index.html" class="">IT</a>
@@ -313,6 +325,15 @@ footer a{color:#a1a1aa}
   <h2><span class="num">04</span>Method</h2>
   <p class="dek">What was done, and what was not.</p>
   <div class="panel rv"><ul class="mth"><li>Same GPU on both machines: RTX 5090 32 GB, driver 621.47, Windows 11 build 26300.</li><li>Single output resolution, 3840×2160; internal render changes with DLSS: 3840×2160 at DLAA, 2560×1440 at Quality, 1920×1080 at Performance.</li><li>No native 1080p or 1440p runs: the page shows what was measured, not what would be convenient to show.</li><li>One run per configuration: gaps under 5% should be read as measurement noise.</li><li>Gears of War: E-Day build 1.0.0: mean only (that screen prints no min/max). Cyberpunk 2077 2.51: min, mean and max, checked with frames / time = mean.</li><li>Avatar: Frontiers of Pandora v2.7: the result panel does not name the active upscaler; the 13900K DLAA run is confirmed by its own screenshot (28 FPS), Quality and Performance are still assigned by ascending FPS — a declared deduction.</li><li>Different RAM between the two systems (32 GB vs 64 GB DDR5-6800 dual-rank): no like-for-like memory comparison.</li></ul></div>
+</div></section>
+
+<section id="impostazioni" class="sec"><div class="wrap">
+  <h2><span class="num">05</span>Settings and reproducibility</h2>
+  <p class="dek">Read from the games' own configuration files after the runs: these are the values the games actually used, not hand-copied notes. Anyone wanting to repeat these tests starts here.</p>
+  <div class="grid2 rv"><div class="setpanel"><h3>Gears of War: E-Day</h3><div class="src">Source: GameUserSettings.ini · saved by the last session on 31/12/2026</div><div class="kv"><div class="r"><div class="k">Resolution</div><div class="v">3840 × 2160 · FullscreenMode 1 (finestra senza bordi)</div></div><div class="r"><div class="k">UpscalingQuality</div><div class="v">4 · DLAA nell'ultimo stato salvato (le altre run: Qualità, Prestazioni)</div></div><div class="r"><div class="k">Preset</div><div class="v">11 · Assurda</div></div><div class="r"><div class="k">Effects · Textures · Geometry · PostProcessing</div><div class="v">10 · massimo</div></div><div class="r"><div class="k">GlobalIllumination · ReflectionQuality</div><div class="v">10 · massimo</div></div><div class="r"><div class="k">RayTracing · RayTracedShadows · SunlightShadows</div><div class="v">10 · massimo</div></div><div class="r"><div class="k">VolumetricFog · SubsurfaceScattering · AnimationQuality</div><div class="v">10 · massimo</div></div><div class="r"><div class="k">Cosmetics · GoreQuality · MotionBlur · DepthOfField</div><div class="v">10 · massimo</div></div><div class="r"><div class="k">MegaGeometry</div><div class="v">True</div></div><div class="r"><div class="k">RayReconstruction</div><div class="v">False</div></div><div class="r"><div class="k">FrameGeneration</div><div class="v">0 · disattivata</div></div><div class="r"><div class="k">Reflex</div><div class="v">1 · attivo</div></div><div class="r"><div class="k">VariableRateShading</div><div class="v">False</div></div><div class="r"><div class="k">ChromaticAberration · FilmGrain</div><div class="v">False</div></div><div class="r"><div class="k">bUseVSync</div><div class="v">False</div></div><div class="r"><div class="k">FrameRateLimit</div><div class="v">1000 · nessun limite</div></div><div class="r"><div class="k">bUseHDRDisplayOutput</div><div class="v">True</div></div><div class="r"><div class="k">LastAutoBenchmarkVRAMIndex</div><div class="v">32187 MB · 32 GB</div></div></div><div class="src"><a href="data/raw/gow-eday-GameUserSettings.ini">full file (sanitised)</a></div></div>
+<div class="setpanel"><h3>Cyberpunk 2077 2.51</h3><div class="src">Source: UserSettings.json · saved by the last session on 31/12/2026</div><div class="kv"><div class="r"><div class="k">Resolution · WindowMode</div><div class="v">3840 × 2160 · Fullscreen</div></div><div class="r"><div class="k">QuickPresets</div><div class="v">Custom</div></div><div class="r"><div class="k">ResolutionScaling</div><div class="v">DLSS</div></div><div class="r"><div class="k">DLSS</div><div class="v">DLAA nell'ultimo stato salvato (le altre run: Qualità, Prestazioni)</div></div><div class="r"><div class="k">DLSS_BackendPreset</div><div class="v">Transformer2 · DLSS 4.5 Transformer Gen 2</div></div><div class="r"><div class="k">DLSS_NewSharpness</div><div class="v">0.0</div></div><div class="r"><div class="k">DLSS_D (Ray Reconstruction)</div><div class="v">True</div></div><div class="r"><div class="k">RayTracedPathTracing</div><div class="v">True</div></div><div class="r"><div class="k">RayTracedLighting</div><div class="v">Ultra</div></div><div class="r"><div class="k">RayTracedReflections · SunShadows · LocalShadows</div><div class="v">True</div></div><div class="r"><div class="k">FrameGeneration · DLSSFrameGen</div><div class="v">Off · False</div></div><div class="r"><div class="k">DynamicResolutionScaling</div><div class="v">False</div></div><div class="r"><div class="k">TextureQuality</div><div class="v">High</div></div><div class="r"><div class="k">ScreenSpaceReflectionsQuality · VolumetricFogResolution · VolumetricCloudsQuality · MaxDynamicDecals</div><div class="v">Insane · Ultra · Ultra · Ultra</div></div><div class="r"><div class="k">SubsurfaceScattering · AmbientOcclusion · ColorPrecision · GlobalIllumination · Mirror · LOD · ShadowMesh</div><div class="v">High</div></div><div class="r"><div class="k">CrowdDensity</div><div class="v">High</div></div><div class="r"><div class="k">Anisotropy</div><div class="v">16</div></div><div class="r"><div class="k">FieldOfView</div><div class="v">80</div></div><div class="r"><div class="k">MotionBlur · FilmGrain · ChromaticAberration · Vignette · LensFlares</div><div class="v">Off · False · False · False · False</div></div><div class="r"><div class="k">VSync · MaximumFPS</div><div class="v">Off · False</div></div><div class="r"><div class="k">HDRModes · PaperWhiteLevel</div><div class="v">HDR10_scRGB · 300</div></div><div class="r"><div class="k">ReflexMode</div><div class="v">Enabled</div></div></div><div class="src"><a href="data/raw/cp2077-251-UserSettings-graphics.json">full file (sanitised)</a></div></div>
+<div class="setpanel"><h3>Avatar: Frontiers of Pandora</h3><p class="hint">AFOP: settings not published yet — the 13900K set is being redone (the 31/12 runs had the DLSS upscaler active, with the override mods in the game folder). Exact values will land here with the new numbers.</p></div>
+<p class="hint" style="grid-column:1/-1">Extracted on 31/12/2026 from the two PCs' game configuration files, not copied by hand. The per-run DLSS level is in the comparison map.</p></div>
 </div></section>
 </main>
 

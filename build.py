@@ -18,6 +18,9 @@ SITE = "https://kiwivda.github.io/cpu-13900k-vs-9950x3d/"
 with open(DATA, encoding="utf-8") as fh:
     B = json.load(fh)
 
+with open(os.path.join(ROOT, "data", "settings.json"), encoding="utf-8") as fh:
+    SET = json.load(fh)
+
 LEVELS = [lv["id"] for lv in B["levels"]]
 METRICS = ["min", "med", "max"]
 
@@ -106,7 +109,7 @@ T = {
         "title": "13900K vs 9950X3D a 4K — bench reali, non slide di redazione",
         "desc": "Nove configurazioni a 3840×2160 con la stessa RTX 5090: Gears of War: E-Day (build 1.0.0), Cyberpunk 2077 2.51 con DLSS 4.5 e Avatar: Frontiers of Pandora. Numeri misurati su due PC veri, con grafici interattivi.",
         "brand": "bench reali",
-        "nav": ["Confronto", "Analisi", "Verdetto", "Metodo"],
+        "nav": ["Confronto", "Analisi", "Verdetto", "Metodo", "Impostazioni"],
         "eyebrow": "31 dicembre 2026 · RTX 5090 su entrambe · 4K UHD",
         "h1a": "13900K", "h1vs": "vs", "h1b": "9950X3D",
         "h1em": "nove configurazioni, la stessa 5090, nessuna redazione di mezzo",
@@ -159,6 +162,11 @@ T = {
         "mth": ["Stessa GPU su entrambe le macchine: RTX 5090 32 GB, driver 621.47, Windows 11 build 26300.", "Risoluzione unica 3840×2160 in output; il render interno cambia col DLSS: 3840×2160 con DLAA, 2560×1440 con Qualità, 1920×1080 con Prestazioni.", "Nessuna run a 1080p o 1440p nativa: la pagina mostra ciò che è stato misurato, non ciò che sarebbe comodo mostrare.", "Una run per configurazione: differenze sotto il 5% vanno lette come rumore di misura.", "Gears of War: E-Day build 1.0.0: solo media (lo schermo non stampa min/max). Cyberpunk 2077 2.51: min, media e massimi, con la verifica fotogrammi / tempo = media.", "Avatar: Frontiers of Pandora v2.7: il pannello non dice quale upscaler sia attivo; il DLAA del 13900K è confermato dallo screenshot dedicato (28 FPS), Qualità e Prestazioni restano assegnati per FPS crescenti — deduzione dichiarata.", "RAM diversa tra i due sistemi (32 GB vs 64 GB DDR5-6800 dual-rank): nessun confronto a memoria pari."],
         "f_left": "Dati reali misurati il 31 dicembre 2026 · questa pagina è generata da data/bench.json · codice e dati su",
         "f_right": "Nessun dato di redazione. Tutto quello che leggi è stato letto dagli schermi dei due PC.",
+        "s5": "Impostazioni e riproducibilità",
+        "s5dek": "Letti dai file di configurazione dei giochi dopo le run: sono i valori che il gioco ha davvero usato, non note ricopiate a mano. Chi vuole ripetere i test parte da qui.",
+        "set_src": "Fonte: {f} · salvato dall'ultima sessione del 31/12/2026",
+        "set_raw": "file completo (sanificato)",
+        "set_pending": "AFOP: impostazioni non ancora pubblicate — il set del 13900K va rifatto (le run del 31/12 avevano l'upscaler DLSS attivo, con le mod di override nella cartella di gioco). I valori esatti arriveranno qui insieme ai numeri nuovi.",
         "youare": "Sei su",
     },
     "en": {
@@ -166,7 +174,7 @@ T = {
         "title": "13900K vs 9950X3D at 4K — real benchmarks, not press kits",
         "desc": "Nine configurations at 3840×2160 on the same RTX 5090: Gears of War: E-Day (build 1.0.0), Cyberpunk 2077 2.51 with DLSS 4.5 and Avatar: Frontiers of Pandora. Numbers measured on two real PCs, with interactive charts.",
         "brand": "real benchmarks",
-        "nav": ["Compare", "Analysis", "Verdict", "Method"],
+        "nav": ["Compare", "Analysis", "Verdict", "Method", "Settings"],
         "eyebrow": "31 December 2026 · RTX 5090 on both · 4K UHD",
         "h1a": "13900K", "h1vs": "vs", "h1b": "9950X3D",
         "h1em": "nine configurations, the same 5090, no reviewer in the middle",
@@ -219,6 +227,11 @@ T = {
         "mth": ["Same GPU on both machines: RTX 5090 32 GB, driver 621.47, Windows 11 build 26300.", "Single output resolution, 3840×2160; internal render changes with DLSS: 3840×2160 at DLAA, 2560×1440 at Quality, 1920×1080 at Performance.", "No native 1080p or 1440p runs: the page shows what was measured, not what would be convenient to show.", "One run per configuration: gaps under 5% should be read as measurement noise.", "Gears of War: E-Day build 1.0.0: mean only (that screen prints no min/max). Cyberpunk 2077 2.51: min, mean and max, checked with frames / time = mean.", "Avatar: Frontiers of Pandora v2.7: the result panel does not name the active upscaler; the 13900K DLAA run is confirmed by its own screenshot (28 FPS), Quality and Performance are still assigned by ascending FPS — a declared deduction.", "Different RAM between the two systems (32 GB vs 64 GB DDR5-6800 dual-rank): no like-for-like memory comparison."],
         "f_left": "Real data measured on 31 December 2026 · this page is generated from data/bench.json · code and data on",
         "f_right": "No press data. Every number you read came off the two PCs' screens.",
+        "s5": "Settings and reproducibility",
+        "s5dek": "Read from the games' own configuration files after the runs: these are the values the games actually used, not hand-copied notes. Anyone wanting to repeat these tests starts here.",
+        "set_src": "Source: {f} · saved by the last session on 31/12/2026",
+        "set_raw": "full file (sanitised)",
+        "set_pending": "AFOP: settings not published yet — the 13900K set is being redone (the 31/12 runs had the DLSS upscaler active, with the override mods in the game folder). Exact values will land here with the new numbers.",
         "youare": "You are on",
     },
 }
@@ -368,6 +381,16 @@ footer a{color:#a1a1aa}
 .rv{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
 .rv.in{opacity:1;transform:none}
 
+
+.setpanel{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018));border:1px solid rgba(255,255,255,.09);border-radius:24px;padding:20px 22px;min-width:0}
+.setpanel h3{margin:0 0 4px;font-size:17px;letter-spacing:-.015em}
+.setpanel .src{font-size:12px;color:#8e8e93;margin-bottom:10px}
+.setpanel .src a{color:#9bd8ff}
+.kv .r{display:grid;grid-template-columns:minmax(140px,44%) 1fr;gap:12px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px;line-height:1.45}
+.kv .r:last-child{border-bottom:0}
+.kv .k{color:#a1a1aa}
+.kv .v{color:#e5e5ea;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;word-break:break-word}
+
 @media (max-width:980px){
   body{overflow-x:hidden}
   .ctrl{max-width:100%;min-width:0}
@@ -385,6 +408,7 @@ footer a{color:#a1a1aa}
   .meter{grid-template-columns:1fr 60px;gap:6px 10px}
   .meter .track{grid-column:1 / -1}
   .trio{grid-template-columns:1fr}
+  .kv .r{grid-template-columns:1fr;gap:2px}
   .links{display:none}
 }
 
@@ -538,6 +562,23 @@ JS = r"""
 """
 
 
+def settings_html(lang):
+    t = T[lang]
+    out = []
+    for gid, title in (("gow-eday", "Gears of War: E-Day"), ("cp-251", "Cyberpunk 2077 2.51"), ("afop", "Avatar: Frontiers of Pandora")):
+        g = SET["games"].get(gid, {})
+        if g.get("pending"):
+            out.append('<div class="setpanel"><h3>' + title + '</h3><p class="hint">' + t["set_pending"] + '</p></div>')
+            continue
+        rows = "".join('<div class="r"><div class="k">' + str(k) + '</div><div class="v">' + str(v) + '</div></div>' for k, v in g["rows"])
+        out.append('<div class="setpanel"><h3>' + title + '</h3>'
+                   '<div class="src">' + t["set_src"].format(f=g["file"]) + '</div>'
+                   '<div class="kv">' + rows + '</div>'
+                   '<div class="src"><a href="' + g["raw"] + '">' + t["set_raw"] + '</a></div></div>')
+    out.append('<p class="hint" style="grid-column:1/-1">' + SET["note_" + lang] + '</p>')
+    return "\n".join(out)
+
+
 def page(lang):
     t = T[lang]
     f = F[lang]
@@ -612,6 +653,7 @@ def page(lang):
     <a href="#analisi">{nav_labels[1]}</a>
     <a href="#verdetto">{nav_labels[2]}</a>
     <a href="#metodo">{nav_labels[3]}</a>
+    <a href="#impostazioni">{nav_labels[4]}</a>
   </div>
   <div class="lang">
     <a href="index.html" class="{'on' if lang=='it' else ''}">IT</a>
@@ -701,6 +743,12 @@ def page(lang):
   <h2><span class="num">04</span>{t['s4']}</h2>
   <p class="dek">{t['s4dek']}</p>
   <div class="panel rv"><ul class="mth">{mth_li}</ul></div>
+</div></section>
+
+<section id="impostazioni" class="sec"><div class="wrap">
+  <h2><span class="num">05</span>{t['s5']}</h2>
+  <p class="dek">{t['s5dek']}</p>
+  <div class="grid2 rv">{settings_html(lang)}</div>
 </div></section>
 </main>
 

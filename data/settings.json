@@ -1,0 +1,181 @@
+{
+  "note_it": "Valori estratti il 31/12/2026 dai file di configurazione dei due PC, non copiati a mano. Il livello DLSS di ogni singola run è nella mappa del confronto.",
+  "note_en": "Extracted on 31/12/2026 from the two PCs' game configuration files, not copied by hand. The per-run DLSS level is in the comparison map.",
+  "games": {
+    "gow-eday": {
+      "file": "GameUserSettings.ini",
+      "raw": "data/raw/gow-eday-GameUserSettings.ini",
+      "rows": [
+        [
+          "Resolution",
+          "3840 × 2160 · FullscreenMode 1 (finestra senza bordi)"
+        ],
+        [
+          "UpscalingQuality",
+          "4 · DLAA nell'ultimo stato salvato (le altre run: Qualità, Prestazioni)"
+        ],
+        [
+          "Preset",
+          "11 · Assurda"
+        ],
+        [
+          "Effects · Textures · Geometry · PostProcessing",
+          "10 · massimo"
+        ],
+        [
+          "GlobalIllumination · ReflectionQuality",
+          "10 · massimo"
+        ],
+        [
+          "RayTracing · RayTracedShadows · SunlightShadows",
+          "10 · massimo"
+        ],
+        [
+          "VolumetricFog · SubsurfaceScattering · AnimationQuality",
+          "10 · massimo"
+        ],
+        [
+          "Cosmetics · GoreQuality · MotionBlur · DepthOfField",
+          "10 · massimo"
+        ],
+        [
+          "MegaGeometry",
+          "True"
+        ],
+        [
+          "RayReconstruction",
+          "False"
+        ],
+        [
+          "FrameGeneration",
+          "0 · disattivata"
+        ],
+        [
+          "Reflex",
+          "1 · attivo"
+        ],
+        [
+          "VariableRateShading",
+          "False"
+        ],
+        [
+          "ChromaticAberration · FilmGrain",
+          "False"
+        ],
+        [
+          "bUseVSync",
+          "False"
+        ],
+        [
+          "FrameRateLimit",
+          "1000 · nessun limite"
+        ],
+        [
+          "bUseHDRDisplayOutput",
+          "True"
+        ],
+        [
+          "LastAutoBenchmarkVRAMIndex",
+          "32187 MB · 32 GB"
+        ]
+      ]
+    },
+    "cp-251": {
+      "file": "UserSettings.json",
+      "raw": "data/raw/cp2077-251-UserSettings-graphics.json",
+      "rows": [
+        [
+          "Resolution · WindowMode",
+          "3840 × 2160 · Fullscreen"
+        ],
+        [
+          "QuickPresets",
+          "Custom"
+        ],
+        [
+          "ResolutionScaling",
+          "DLSS"
+        ],
+        [
+          "DLSS",
+          "DLAA nell'ultimo stato salvato (le altre run: Qualità, Prestazioni)"
+        ],
+        [
+          "DLSS_BackendPreset",
+          "Transformer2 · DLSS 4.5 Transformer Gen 2"
+        ],
+        [
+          "DLSS_NewSharpness",
+          "0.0"
+        ],
+        [
+          "DLSS_D (Ray Reconstruction)",
+          "True"
+        ],
+        [
+          "RayTracedPathTracing",
+          "True"
+        ],
+        [
+          "RayTracedLighting",
+          "Ultra"
+        ],
+        [
+          "RayTracedReflections · SunShadows · LocalShadows",
+          "True"
+        ],
+        [
+          "FrameGeneration · DLSSFrameGen",
+          "Off · False"
+        ],
+        [
+          "DynamicResolutionScaling",
+          "False"
+        ],
+        [
+          "TextureQuality",
+          "High"
+        ],
+        [
+          "ScreenSpaceReflectionsQuality · VolumetricFogResolution · VolumetricCloudsQuality · MaxDynamicDecals",
+          "Insane · Ultra · Ultra · Ultra"
+        ],
+        [
+          "SubsurfaceScattering · AmbientOcclusion · ColorPrecision · GlobalIllumination · Mirror · LOD · ShadowMesh",
+          "High"
+        ],
+        [
+          "CrowdDensity",
+          "High"
+        ],
+        [
+          "Anisotropy",
+          "16"
+        ],
+        [
+          "FieldOfView",
+          "80"
+        ],
+        [
+          "MotionBlur · FilmGrain · ChromaticAberration · Vignette · LensFlares",
+          "Off · False · False · False · False"
+        ],
+        [
+          "VSync · MaximumFPS",
+          "Off · False"
+        ],
+        [
+          "HDRModes · PaperWhiteLevel",
+          "HDR10_scRGB · 300"
+        ],
+        [
+          "ReflexMode",
+          "Enabled"
+        ]
+      ]
+    },
+    "afop": {
+      "pending": true
+    }
+  }
+}
