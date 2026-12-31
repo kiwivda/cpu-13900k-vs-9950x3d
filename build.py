@@ -182,6 +182,9 @@ T = {
         "score_txt": "Con il 9950X3D a 10 su ogni voce, il 13900K vale 7,7: su Gears of War: E-Day e Cyberpunk 2077 2.51 a 4K sta entro il 3,7%, in Avatar: Frontiers of Pandora resta 15% indietro a ogni livello DLSS, e paga 36 MB di cache contro 96 e 253 W contro 120.",
         "m_g4k": "Gaming 4K · media 9 configurazioni", "m_gcpu": "Frame-rate CPU in gioco (Gears E-Day)", "m_mt": "Multithreading · Geekbench 6 MT",
         "m_eff": "Efficienza · W per thread (253 vs 120)", "m_plat": "Cache L3 · 36 MB contro 96 MB",
+        "par_eye": "Il paradosso",
+        "par_t": "Quattro anni, tre generazioni e due socket dopo, gioca alla pari della CPU più forte di AMD",
+        "par_p": "Il 13900K è del 2022, ha il socket chiuso (LGA1700) e Intel l'ha già sostituito due volte — 14900K, Core Ultra, Arrow Lake. A quattro anni dal lancio e svariate generazioni dopo, a 4K sta tra 1 e 7 FPS di media dal 9950X3D, che oggi è il top di gamma AMD e, escluso il 9950X3D2, non ha rivali. Sui minimi e sui massimi lo scarto si conta in poche unità. Dice due cose: che il 13900K è invecchiato benissimo, e che dal 2022 a oggi nel 4K non si è mosso niente di decisivo — chi ha pagato la piattaforma nuova sta dove stava.",
         "thr_eye": "La soglia",
         "thr_big": "Si cambia piattaforma con almeno il 30% in più su minimi, medi e massimi.",
         "thr_sub": "Nessuna voce arriva a metà strada: la mediana sulle 9 configurazioni è −4,1% e il caso peggiore −15,7% (Avatar, DLSS Prestazioni). In FPS, sette configurazioni su nove stanno tra 1,2 e 7 FPS sotto (mediana −3,5 sul medio); gli altri due casi sono Avatar in Qualità (−12) e Prestazioni (−17). Il conto del salto: 9950X3D + scheda madre + RAM e contorno, oltre 1.500 €. Per queste inezie non si spende.",
@@ -257,6 +260,9 @@ T = {
         "score_txt": "With the 9950X3D set to 10 in every row, the 13900K scores 7.7: within 3.7% on Gears of War: E-Day and Cyberpunk 2077 2.51 at 4K, 15% behind in Avatar: Frontiers of Pandora at every DLSS level, and it pays for 36 MB of cache against 96 and 253 W against 120.",
         "m_g4k": "4K gaming · mean of 9 configurations", "m_gcpu": "In-game CPU frame rate (Gears E-Day)", "m_mt": "Multithreading · Geekbench 6 MT",
         "m_eff": "Efficiency · W per thread (253 vs 120)", "m_plat": "L3 cache · 36 MB against 96 MB",
+        "par_eye": "The paradox",
+        "par_t": "Four years, three generations and two sockets later, it matches AMD's strongest CPU",
+        "par_p": "The 13900K is from 2022, its socket (LGA1700) is closed, and Intel has already replaced it twice — 14900K, Core Ultra, Arrow Lake. Four years and several generations later, at 4K it sits 1–7 FPS on average behind the 9950X3D, which is AMD's top tier today and, the 9950X3D2 aside, has no rivals. On minimums and maximums the gap is a handful of frames. That says two things: the 13900K has aged remarkably well, and nothing decisive has moved in 4K gaming since 2022 — whoever paid for the new platform stands where they stood.",
         "thr_eye": "The threshold",
         "thr_big": "You swap platforms only for at least 30% more on minimums, averages and maximums.",
         "thr_sub": "Not one entry reaches half the threshold: the median over the 9 configurations is −4.1% and the worst case is −15.7% (Avatar, DLSS Performance). In FPS terms, seven configurations out of nine sit between 1.2 and 7 FPS behind (median −3.5 on the mean); the other two are Avatar Quality (−12) and Performance (−17). With a 9950X3D, motherboard, RAM and the rest topping 1,500 €, paying that bill for such trivia makes no sense.",
@@ -450,6 +456,12 @@ footer a{color:#a1a1aa}
 .thr-row b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em;margin-top:4px}
 .thr-row em{display:block;font-style:normal;font-size:12px;color:#8e8e93;margin-top:2px}
 
+
+.paradox{border:1px solid rgba(155,216,255,.26);background:linear-gradient(180deg,rgba(120,180,255,.10),rgba(120,180,255,.02));border-radius:24px;padding:22px 26px;margin-top:16px}
+.par-eye{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8fd3ff;font-weight:700;margin-bottom:8px}
+.paradox h3{margin:0 0 8px;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.22;max-width:34ch}
+.paradox p{margin:0;color:#d4d4d8;font-size:14.5px;line-height:1.55;max-width:92ch}
+
 @media (max-width:980px){
   body{overflow-x:hidden}
   .ctrl{max-width:100%;min-width:0}
@@ -470,6 +482,7 @@ footer a{color:#a1a1aa}
   .kv .r{grid-template-columns:1fr;gap:2px}
   .thr-row{grid-template-columns:1fr}
   .thr-big{font-size:20px;max-width:none}
+  .paradox h3{font-size:19px;max-width:none}
   .links{display:none}
 }
 
@@ -805,6 +818,11 @@ def page(lang):
       <div><span>{t['thr_med']}</span><b>{thr(GAP_MED, lang)} FPS</b><em>{t['thr_range'].format(lo=thr(GAP_LO, lang), hi=thr(GAP_HI, lang))}</em></div>
       <div><span>{t['thr_max']}</span><b>{thr(GAP_MAX, lang)} FPS</b><em>{t['thr_range'].format(lo=thr(GAP_MAX_LO, lang), hi=thr(GAP_MAX_HI, lang))}</em></div>
     </div>
+  </div>
+  <div class="paradox rv">
+    <div class="par-eye">{t['par_eye']}</div>
+    <h3>{t['par_t']}</h3>
+    <p>{t['par_p']}</p>
   </div>
   <div class="cols2 rv" style="margin-top:16px">
     <div class="vlist ok"><h4>{t['v_ok_t']}</h4><ul>{ok_li}</ul></div>
