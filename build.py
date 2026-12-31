@@ -29,10 +29,14 @@ def run(gid, lvl, who, metric="med"):
 
 # ---------------------------------------------------------------- statistiche
 med_rows = []
+pending = []
 for g in B["games"]:
     for lv in LEVELS:
         d = g["runs"][lv]["davide"]["med"]
         k = g["runs"][lv]["kiwi"]["med"]
+        if d is None or k is None:
+            pending.append((g["short"], lv))
+            continue
         med_rows.append({"game": g["id"], "game_title": g["title"], "short": g["short"],
                          "level": lv, "davide": d, "kiwi": k,
                          "delta": k - d, "pct": (k - d) / d * 100.0})
@@ -44,8 +48,6 @@ median_pct = statistics.median(r["pct"] for r in med_rows)
 wins_k = sum(1 for r in med_rows if r["kiwi"] > r["davide"])
 cp_pct = [r["pct"] for r in med_rows if r["game"] in ("cp-classic", "cp-251")]
 cp_mean_pct = sum(cp_pct) / len(cp_pct)
-afop_pct = [r["pct"] for r in med_rows if r["game"] == "afop"]
-afop_mean_pct = sum(afop_pct) / len(afop_pct)
 
 cpu_g_d = [run("cp-classic", lv, "davide", "cpu_game") for lv in LEVELS]
 cpu_g_k = [run("cp-classic", lv, "kiwi", "cpu_game") for lv in LEVELS]
@@ -60,28 +62,19 @@ cp251_k = next(g for g in B["games"] if g["id"] == "cp-251")["runs"]
 scale_k = cp251_k["perf"]["kiwi"]["med"] / cp251_k["dlaa"]["kiwi"]["med"]
 scale_d = cp251_k["perf"]["davide"]["med"] / cp251_k["dlaa"]["davide"]["med"]
 
-# scala AFOP: rapporto Prestazioni / DLAA (segnale dell'anomalia)
-afop = next(g for g in B["games"] if g["id"] == "afop")["runs"]
-afop_scale_d = afop["perf"]["davide"]["med"] / afop["dlaa"]["davide"]["med"]
-afop_q_ratio_k = afop["quality"]["kiwi"]["med"] / afop["dlaa"]["kiwi"]["med"]
-afop_q_ratio_d = afop["quality"]["davide"]["med"] / afop["dlaa"]["davide"]["med"]
-afop_scale_k = afop["perf"]["kiwi"]["med"] / afop["dlaa"]["kiwi"]["med"]
-
 RATINGS = [("g4k", 9.0), ("gcpu", 7.5), ("mt", 8.0), ("eff", 5.5), ("plat", 6.5)]
 overall = sum(v for _, v in RATINGS) / len(RATINGS)
 
 STATS = {
-    "rows": len(med_rows),
+    "rows": len(med_rows), "pending": len(pending),
     "mean_davide_fps": round(mean_d, 2), "mean_kiwi_fps": round(mean_k, 2),
     "mean_delta_pct": round(mean_pct, 2), "median_delta_pct": round(median_pct, 2),
     "wins_kiwi": wins_k, "wins_davide": len(med_rows) - wins_k,
-    "cyberpunk_mean_pct": round(cp_mean_pct, 2), "afop_mean_pct": round(afop_mean_pct, 2),
+    "cyberpunk_mean_pct": round(cp_mean_pct, 2),
     "cpu_game_davide": round(cpu_g_dm, 2), "cpu_game_kiwi": round(cpu_g_km, 2),
     "cpu_game_pct": round(cpu_g_pct, 2),
     "gpu_limited_range": [gpu_lim_min, gpu_lim_max],
     "cp251_scale_kiwi": round(scale_k, 2), "cp251_scale_davide": round(scale_d, 2),
-    "afop_scale_kiwi": round(afop_scale_k, 2), "afop_scale_davide": round(afop_scale_d, 2),
-    "afop_q_ratio_kiwi": round(afop_q_ratio_k, 2), "afop_q_ratio_davide": round(afop_q_ratio_d, 2),
     "overall_rating": round(overall, 1),
 }
 print("STATS " + json.dumps(STATS, ensure_ascii=False))
@@ -118,10 +111,10 @@ T = {
         "h1a": "13900K", "h1vs": "vs", "h1b": "9950X3D",
         "h1em": "nove configurazioni, la stessa 5090, nessuna redazione di mezzo",
         "lede": "Cyberpunk 2077 (build classica e 2.51 con DLSS 4.5) e Avatar: Frontiers of Pandora a 4K, Path Tracing attivo. I numeri vengono dagli schermi delle due macchine: la stessa GPU, lo stesso driver, gli stessi settaggi. Sotto puoi scegliere gioco, livello DLSS e metrica e leggere il confronto riga per riga.",
-        "kpi1l": "Configurazioni testate", "kpi1s": "3 DLSS × 3 benchmark · 18 run",
-        "kpi2l": "Media FPS · 9950X3D", "kpi2s": "media delle 9 configurazioni",
-        "kpi3l": "Media FPS · 13900K", "kpi3s": "media delle 9 configurazioni",
-        "kpi4l": "Δ mediano", "kpi4s": "mediana su 9 configurazioni · media {m} · vittorie 13900K {w}/{n}",
+        "kpi1l": "Configurazioni valide", "kpi1s": "{n} valide su 9 · AFOP del 13900K in rimisura",
+        "kpi2l": "Media FPS · 9950X3D", "kpi2s": "media su {n} configurazioni valide",
+        "kpi3l": "Media FPS · 13900K", "kpi3s": "media su {n} configurazioni valide",
+        "kpi4l": "Δ mediano", "kpi4s": "mediana su {n} configurazioni valide · media {m} · vittorie 13900K {w}/{n}",
         "s1": "Confronto interattivo",
         "s1dek": "Scegli il gioco, la risoluzione, il livello DLSS e la metrica FPS. Clicca una riga della mappa per saltare a quella configurazione.",
         "l_game": "Gioco", "l_res": "Risoluzione", "l_dlss": "Livello DLSS", "l_metric": "FPS",
@@ -145,8 +138,8 @@ T = {
         "s2dek": "Tre letture, ognuna con i suoi numeri.",
         "c1t": "In 4K con Path Tracing la CPU non decide",
         "c1p": "Nelle sei run di Cyberpunk il «limitato dalla GPU» sta tra {glmin}% e {glmax}%: la 5090 rende a pieno in entrambe le macchine. Lo scarto del 3–4% è varianza della GPU e delle sue frequenze, non della CPU. E la «frequenza media fotogrammi CPU (gioco)» del 13900K è {cpu_k} FPS contro {cpu_d} del 9950X3D ({cpu_pct}%): la CPU di Kiwi genera più frame di quanti la 5090 riesca a disegnarne.",
-        "c2t": "Avatar: Frontiers of Pandora, il DLAA corretto cambia il quadro",
-        "c2p": "Con lo screenshot DLAA giusto (28 FPS medi, 24–33, punteggio 5548) il 13900K è indietro di {afop_dlaa} in DLAA, {afop_q} in Qualità e {afop_p} in Prestazioni: media {afop}. Il DLAA però resta fuori scala: da DLAA a Qualità il 13900K fa ×{qrk} mentre il 9950X3D fa ×{qrd}, e il rapporto DLAA→Prestazioni è {sc_k} contro {sc_d}. O quella run ha qualcosa di strano, o il DLAA di Avatar sul 13900K va rimisurato; i pannelli CPU/GPU delle due serie, in più, usano unità che non coincidono.",
+        "c2t": "Avatar: Frontiers of Pandora — set del 13900K in rimisura",
+        "c2p": "Nel set AFOP del 13900K l'upscaler era attivo per errore: le tre run (55 / 70 / 91 FPS) non sono etichettabili e la colonna del 13900K resta vuota in attesa di rifarle. Il 9950X3D chiude il proprio set a 47 / 82 / 108 FPS (DLAA, Qualità, Prestazioni). Finché il set non è completo AFOP non entra in nessuna media: la mediana qui sopra è calcolata solo su Cyberpunk 2077.",
         "c3t": "Lo scatto del DLSS è identico",
         "c3p": "Su Cyberpunk 2.51 passando da DLAA a Prestazioni il 13900K passa da {k_dlaa} a {k_perf} FPS (×{sc_km}) e il 9950X3D da {d_dlaa} a {d_perf} (×{sc_dm}). Lo scarto fra le due CPU resta fra il 3% e il 4,6% a ogni livello: il collo di bottiglia non si sposta.",
         "s3": "Il 13900K nel 2026",
@@ -178,10 +171,10 @@ T = {
         "h1a": "13900K", "h1vs": "vs", "h1b": "9950X3D",
         "h1em": "nine configurations, the same 5090, no reviewer in the middle",
         "lede": "Cyberpunk 2077 (classic build and 2.51 with DLSS 4.5) and Avatar: Frontiers of Pandora at 4K with Path Tracing on. The numbers come off the two screens: same GPU, same driver, same settings. Below you can pick the game, the DLSS level and the metric and read the head-to-head line by line.",
-        "kpi1l": "Configurations tested", "kpi1s": "3 DLSS levels × 3 benchmarks · 18 runs",
-        "kpi2l": "Mean FPS · 9950X3D", "kpi2s": "average of the 9 configurations",
-        "kpi3l": "Mean FPS · 13900K", "kpi3s": "average of the 9 configurations",
-        "kpi4l": "Median delta", "kpi4s": "median across 9 configurations · mean {m} · 13900K wins {w}/{n}",
+        "kpi1l": "Valid configurations", "kpi1s": "{n} of 9 valid · 13900K AFOP run being redone",
+        "kpi2l": "Mean FPS · 9950X3D", "kpi2s": "average over {n} valid configurations",
+        "kpi3l": "Mean FPS · 13900K", "kpi3s": "average over {n} valid configurations",
+        "kpi4l": "Median delta", "kpi4s": "median over {n} valid configurations · mean {m} · 13900K wins {w}/{n}",
         "s1": "Interactive comparison",
         "s1dek": "Pick the game, the resolution, the DLSS level and the FPS metric. Click a row in the map to jump to that configuration.",
         "l_game": "Game", "l_res": "Resolution", "l_dlss": "DLSS level", "l_metric": "FPS",
@@ -205,8 +198,8 @@ T = {
         "s2dek": "Three readings, each with its numbers.",
         "c1t": "At 4K with Path Tracing the CPU is not in charge",
         "c1p": "Across the six Cyberpunk runs the GPU-limited figure sits between {glmin}% and {glmax}%: the 5090 is fully loaded on both machines. The 3–4% gap is GPU clock variance, not CPU. And the 13900K's CPU (game) frame rate is {cpu_k} FPS against {cpu_d} for the 9950X3D ({cpu_pct}%): Kiwi's CPU produces more frames than the 5090 can draw.",
-        "c2t": "Avatar: Frontiers of Pandora: the corrected DLAA changes the picture",
-        "c2p": "With the right DLAA screenshot (28 mean FPS, 24–33, score 5548) the 13900K is {afop_dlaa} behind in DLAA, {afop_q} in Quality and {afop_p} in Performance: mean {afop}. The DLAA is still off the curve though: from DLAA to Quality the 13900K gains ×{qrk} while the 9950X3D gains ×{qrd}, and the DLAA→Performance ratio is {sc_k} against {sc_d}. Either that run has something odd going on, or Avatar DLAA on the 13900K needs a re-run; on top of that the CPU/GPU panels of the two series use units that do not match.",
+        "c2t": "Avatar: Frontiers of Pandora — 13900K set being redone",
+        "c2p": "The 13900K AFOP set had the upscaler on by mistake: the three runs (55 / 70 / 91 FPS) cannot be labelled and its column stays empty until they are redone. The 9950X3D closes its own set at 47 / 82 / 108 FPS (DLAA, Quality, Performance). Until the set is complete AFOP takes no part in any average: the median above is computed on Cyberpunk 2077 only.",
         "c3t": "The DLSS jump is the same",
         "c3p": "On Cyberpunk 2.51, going from DLAA to Performance, the 13900K moves from {k_dlaa} to {k_perf} FPS (×{sc_km}) and the 9950X3D from {d_dlaa} to {d_perf} (×{sc_dm}). The gap between the two CPUs stays between 3% and 4.6% at every level: the bottleneck does not move.",
         "s3": "The 13900K in 2026",
@@ -330,6 +323,7 @@ h2 .num{display:inline-block;font-size:.36em;font-weight:650;letter-spacing:0;co
 .maprow .d{text-align:right;font-size:13.5px;font-weight:700}
 .maprow .d.pos{color:#6ee787}
 .maprow .d.neg{color:#ff8a80}
+.maprow .d.neu{color:#8e8e93}
 .maphead{display:grid;grid-template-columns:210px 104px 1fr 92px;gap:14px;padding:0 14px 10px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8e8e93}
 .maphead .r{text-align:right}
 
@@ -472,7 +466,7 @@ JS = r"""
       pill.className = "pill neu";
       pill.textContent = U.nd;
       dline.textContent = U.delta_label;
-      note.innerHTML = U.nd_note;
+      note.innerHTML = (U.locale === "en-US" && g.note_en) ? g.note_en : (g.note || U.nd_note);
     }
 
     // riquadro min/media/max
@@ -503,14 +497,15 @@ JS = r"""
     B.games.forEach(g => {
       B.levels.forEach(lv => {
         const d = g.runs[lv.id].davide.med, k = g.runs[lv.id].kiwi.med;
-        const pct = (k - d) / d * 100;
-        const top = Math.max(d, k);
+        const has = (d !== null && d !== undefined) && (k !== null && k !== undefined);
+        const pct = has ? (k - d) / d * 100 : null;
+        const top = Math.max(d || 0, k || 0, 1);
         const row = document.createElement("div");
         row.className = "maprow" + (g.id === S.game && lv.id === S.level ? " on" : "");
         row.innerHTML = '<div class="g">' + g.short + '<small>' + g.version + '</small></div>'
           + '<div class="l">' + lv.short + '</div>'
-          + '<div class="duo"><span class="tr"><span class="fl d" style="width:' + (d/top*100) + '%"></span></span><span class="tr"><span class="fl k" style="width:' + (k/top*100) + '%"></span></span></div>'
-          + '<div class="d ' + (pct >= 0 ? "pos" : "neg") + '">' + (pct >= 0 ? "+" : "") + pct.toFixed(1).replace(".", U.locale==="it-IT"?",":".") + '%</div>';
+          + '<div class="duo"><span class="tr"><span class="fl d" style="width:' + ((d || 0)/top*100) + '%"></span></span><span class="tr"><span class="fl k" style="width:' + ((k || 0)/top*100) + '%"></span></span></div>'
+          + '<div class="d ' + (pct === null ? "neu" : (pct >= 0 ? "pos" : "neg")) + '">' + (pct === null ? "—" : ((pct >= 0 ? "+" : "") + pct.toFixed(1).replace(".", U.locale==="it-IT"?",":".") + '%')) + '</div>';
         row.addEventListener("click", () => {
           S.game = g.id; S.level = lv.id;
           buildSegs(); paint();
@@ -551,9 +546,9 @@ def page(lang):
 
     kpi = f"""
     <div class="kpis rv">
-      <div class="kpi"><div class="lab">{t['kpi1l']}</div><div class="v">{len(med_rows)}</div><div class="sub">{t['kpi1s']}</div></div>
-      <div class="kpi"><div class="lab">{t['kpi2l']}</div><div class="v" style="color:#64d2ff">{w(mean_d)}<u>FPS</u></div><div class="sub">{t['kpi2s']}</div></div>
-      <div class="kpi"><div class="lab">{t['kpi3l']}</div><div class="v" style="color:#ffb340">{w(mean_k)}<u>FPS</u></div><div class="sub">{t['kpi3s']}</div></div>
+      <div class="kpi"><div class="lab">{t['kpi1l']}</div><div class="v">{len(med_rows)}</div><div class="sub">{t['kpi1s'].format(n=len(med_rows))}</div></div>
+      <div class="kpi"><div class="lab">{t['kpi2l']}</div><div class="v" style="color:#64d2ff">{w(mean_d)}<u>FPS</u></div><div class="sub">{t['kpi2s'].format(n=len(med_rows))}</div></div>
+      <div class="kpi"><div class="lab">{t['kpi3l']}</div><div class="v" style="color:#ffb340">{w(mean_k)}<u>FPS</u></div><div class="sub">{t['kpi3s'].format(n=len(med_rows))}</div></div>
       <div class="kpi"><div class="lab">{t['kpi4l']}</div><div class="v">{fmtx(median_pct, lang)}</div><div class="sub">{t['kpi4s'].format(m=fmtx(mean_pct, lang), w=wins_k, n=len(med_rows))}</div></div>
     </div>"""
 
@@ -566,7 +561,7 @@ def page(lang):
       </div>
       <div class="acard">
         <h3>{t['c2t']}</h3>
-        <p>{t['c2p'].format(afop=fmtx(afop_mean_pct, lang), afop_dlaa=fmtx(afop_pct[0], lang), afop_q=fmtx(afop_pct[1], lang), afop_p=fmtx(afop_pct[2], lang), sc_d=w(afop_scale_d), sc_k=w(afop_scale_k), qrk=w(afop_q_ratio_k), qrd=w(afop_q_ratio_d))}</p>
+        <p>{t['c2p']}</p>
       </div>
       <div class="acard">
         <h3>{t['c3t']}</h3>
