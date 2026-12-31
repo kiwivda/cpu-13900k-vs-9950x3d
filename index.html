@@ -164,6 +164,17 @@ footer a{color:#a1a1aa}
 .kv .k{color:#a1a1aa}
 .kv .v{color:#e5e5ea;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;word-break:break-word}
 
+
+.thresh{border:1px solid rgba(255,209,102,.34);background:linear-gradient(180deg,rgba(255,200,80,.10),rgba(255,200,80,.025));border-radius:24px;padding:22px 26px;margin-top:16px}
+.thr-eye{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#ffd166;font-weight:700;margin-bottom:8px}
+.thr-big{font-size:23px;font-weight:800;letter-spacing:-.02em;line-height:1.2;max-width:26ch}
+.thr-sub{color:#d4d4d8;font-size:14.5px;line-height:1.55;margin:10px 0 0;max-width:88ch}
+.thr-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.thr-row>div{border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:12px 14px;background:rgba(255,255,255,.03)}
+.thr-row span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#a1a1aa}
+.thr-row b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em;margin-top:4px}
+.thr-row em{display:block;font-style:normal;font-size:12px;color:#8e8e93;margin-top:2px}
+
 @media (max-width:980px){
   body{overflow-x:hidden}
   .ctrl{max-width:100%;min-width:0}
@@ -182,6 +193,8 @@ footer a{color:#a1a1aa}
   .meter .track{grid-column:1 / -1}
   .trio{grid-template-columns:1fr}
   .kv .r{grid-template-columns:1fr;gap:2px}
+  .thr-row{grid-template-columns:1fr}
+  .thr-big{font-size:20px;max-width:none}
   .links{display:none}
 }
 
@@ -311,13 +324,23 @@ footer a{color:#a1a1aa}
       </div>
     </div>
   </div>
+  <div class="thresh rv">
+    <div class="thr-eye">La soglia</div>
+    <div class="thr-big">Si cambia piattaforma con almeno il 30% in più su minimi, medi e massimi.</div>
+    <p class="thr-sub">Nessuna voce arriva a metà strada: la mediana sulle 9 configurazioni è −4,1% e il caso peggiore −15,7% (Avatar, DLSS Prestazioni). In FPS, sette configurazioni su nove stanno tra 1,2 e 7 FPS sotto (mediana −3,5 sul medio); gli altri due casi sono Avatar in Qualità (−12) e Prestazioni (−17). Il conto del salto: 9950X3D + scheda madre + RAM e contorno, oltre 1.500 €. Per queste inezie non si spende.</p>
+    <div class="thr-row">
+      <div><span>Δ minimi · mediana</span><b>−5,3 FPS</b><em>da −13 a −1,1</em></div>
+      <div><span>Δ medi · mediana</span><b>−3,5 FPS</b><em>da −17 a −1,2</em></div>
+      <div><span>Δ massimi · mediana</span><b>−6,4 FPS</b><em>da −16 a −1,2</em></div>
+    </div>
+  </div>
   <div class="cols2 rv" style="margin-top:16px">
     <div class="vlist ok"><h4>Punti di forza</h4><ul><li>Su Gears of War: E-Day e Cyberpunk 2077 2.51 a 4K sta entro il 3,7% medio dal 9950X3D: la differenza non si vede a occhio, e non si compra.</li><li>32 thread e 24 core: multitasking, WSL2, Docker e compilazioni restano una configurazione di lavoro seria.</li><li>Nel «CPU (gioco)» di Gears of War: E-Day segna 204,9 FPS contro 198,8 del 9950X3D: la CPU non è il limite.</li><li>Una generazione dal problema RPL063/Vmin shift: questa macchina gira con BIOS 2023 e tensioni calibrate a mano, senza segni di degrado.</li></ul></div>
     <div class="vlist no"><h4>Limiti</h4><ul><li>In Avatar: Frontiers of Pandora (preset Unobtanium) il 9950X3D va circa il 15% più veloce a ogni livello DLSS: il primo caso in cui la CPU fa la differenza anche a 4K.</li><li>Efficienza: Raptor su Intel 7 con 253 W di PL2 stock resta il punto debole rispetto a un X3D a 120 W.</li><li>Piattaforma LGA1700 chiusa: nessun upgrade futuro, e il DMI 4.0 x8 del chipset è la metà di quello che avrà Z990.</li><li>Cache da 36 MB contro 96 MB di 3D V-Cache: si vede anche a 4K — il 15% di AFOP parte da qui.</li><li>Nessuna run sotto il 4K in questo test: il comportamento a 1080p/1440p nativa resta da misurare.</li></ul></div>
   </div>
   <div class="next rv" style="margin-top:16px">
     <h4>Quando ha senso cambiarla</h4>
-    <ul><li>Per giocare: su Gears e Cyberpunk no — il 9950X3D dà il 3–4% in più a 4K e non si compra. Su Avatar sì: 15% in più a ogni livello DLSS sono 7 FPS di media (40 contro 47 in DLAA), e si vedono.</li><li>Per il multitreading (WSL, Docker, Python, build): è lì che la piattaforma ha quattro anni — contano core reali e IPC, non i FPS.</li><li>La soglia che la scheda di progetto si è data: guadagno in gioco ≥ ~10% su una risoluzione non GPU-bound, e multitreading reale sopra il +5%.</li><li>Le run di questa pagina sono il punto di partenza per quel confronto, non la sua conclusione.</li></ul>
+    <ul><li>Regola: si cambia piattaforma solo con almeno il 30% in più su minimi, medi e massimi misurati. Qui il guadagno migliore è il 15,7% (Avatar, DLSS Prestazioni) e la mediana su 9 configurazioni è −4,1%: sotto la soglia non si compra.</li><li>In FPS: sette configurazioni su nove stanno tra 1,2 e 7 FPS sotto (mediana −3,5 sul medio, −5,3 sul minimo, −6,4 sul massimo). Gli unici due casi oltre i 7 FPS sono Avatar in Qualità (−12) e Prestazioni (−17). Sono inezie, non un upgrade.</li><li>Il conto: 9950X3D + scheda madre + RAM e contorno supera i 1.500 €. Con quel prezzo, un guadagno sotto il 30% non si giustifica in nessuna voce.</li><li>Il multitreading (WSL, Docker, Python, build) è l'unico argomento che regge: ma anche lì serve un +30% misurato, altrimenti si aspetta. Le run di questa pagina sono il punto di partenza per quel confronto, non la sua conclusione.</li></ul>
   </div>
 </div></section>
 
